@@ -591,11 +591,11 @@ export {
 };
 ```
 
-## controller-types-lCZA_KuC.d.ts
+## controller-types-[hash].d.ts
 
 ```ts
 import { EditorStorageAdapter } from "./browser.js";
-import { a as EditorRuntimeSelection, b as EditorRuntimeState } from "./types-B6LlmGUo.js";
+import { a as EditorRuntimeSelection, b as EditorRuntimeState } from "./types-[hash].js";
 import { EditorTelemetry } from "./telemetry.js";
 
 type EditorRevisionToken = string | number;
@@ -1228,7 +1228,7 @@ export {
   k as ReplaceEditorOperationRuntimeCoreStateOptions,
   S as SerializedEditorOperation,
   l as SerializedEditorOperationLog,
-} from "./types-BTCvOO9F.js";
+} from "./types-[hash].js";
 export {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -1274,7 +1274,7 @@ export {
   x as SaveEditorRuntimePersistenceOptions,
   y as SaveEditorRuntimePersistenceResult,
   z as normalizeEditorAutosaveOptions,
-} from "./controller-types-lCZA_KuC.js";
+} from "./controller-types-[hash].js";
 export {
   clearEditorPersistenceConflict,
   createEditorPersistenceState,
@@ -1316,7 +1316,7 @@ export {
   f as EditorRuntimeValidationIssue,
   g as EditorRuntimeValidator,
   R as ResetEditorRuntimeOptions,
-} from "./types-B6LlmGUo.js";
+} from "./types-[hash].js";
 export {
   EditorDocumentIoCommandId,
   EditorDocumentIoCommandsOptions,
@@ -1471,11 +1471,11 @@ export {
 ## interaction.d.ts
 
 ```ts
-import { j as EditorOperationRuntimeState, E as EditorOperation } from "./types-BTCvOO9F.js";
+import { j as EditorOperationRuntimeState, E as EditorOperation } from "./types-[hash].js";
 import "./aspects.js";
 import "./hotkeys.js";
 import "./history.js";
-import "./types-B6LlmGUo.js";
+import "./types-[hash].js";
 import "./serialization.js";
 import "./telemetry.js";
 
@@ -1562,14 +1562,14 @@ import {
   S as SerializedEditorOperation,
   l as SerializedEditorOperationLog,
   d as EditorOperationLogMigrations,
-} from "./types-BTCvOO9F.js";
+} from "./types-[hash].js";
 export {
   c as EditorOperationLogMigration,
   e as EditorOperationPreflightContext,
   f as EditorOperationPreflightIssue,
-} from "./types-BTCvOO9F.js";
+} from "./types-[hash].js";
 import { EditorChangeOrigin } from "./aspects.js";
-import { b as EditorRuntimeState } from "./types-B6LlmGUo.js";
+import { b as EditorRuntimeState } from "./types-[hash].js";
 import { EditorCommandDefinition, EditorHotkeyMap } from "./hotkeys.js";
 import "./history.js";
 import "./serialization.js";
@@ -1742,7 +1742,7 @@ import {
   p as EditorRuntimeConflictPersistenceControllerOptions,
   q as EditorRuntimePersistenceController,
   r as EditorRuntimePersistenceControllerOptions,
-} from "./controller-types-lCZA_KuC.js";
+} from "./controller-types-[hash].js";
 export {
   E as EditorAutosaveOptions,
   a as EditorAutosaveRetryOptions,
@@ -1761,9 +1761,9 @@ export {
   s as EditorRuntimeStateUpdater,
   N as NormalizedEditorAutosaveOptions,
   z as normalizeEditorAutosaveOptions,
-} from "./controller-types-lCZA_KuC.js";
+} from "./controller-types-[hash].js";
 import { EditorStorageAdapter } from "./browser.js";
-import { b as EditorRuntimeState } from "./types-B6LlmGUo.js";
+import { b as EditorRuntimeState } from "./types-[hash].js";
 import "./telemetry.js";
 import "./aspects.js";
 import "./history.js";
@@ -1841,8 +1841,8 @@ import {
 import {
   e as EditorOperationPreflightContext,
   f as EditorOperationPreflightIssue,
-} from "./types-BTCvOO9F.js";
-import { g as EditorRuntimeValidator, E as EditorRuntimeOptions } from "./types-B6LlmGUo.js";
+} from "./types-[hash].js";
+import { g as EditorRuntimeValidator, E as EditorRuntimeOptions } from "./types-[hash].js";
 import "./history.js";
 import "./hotkeys.js";
 import "./telemetry.js";
@@ -1917,7 +1917,7 @@ import {
   C as CommitEditorRuntimeOptions,
   R as ResetEditorRuntimeOptions,
   a as EditorRuntimeSelection,
-} from "./types-B6LlmGUo.js";
+} from "./types-[hash].js";
 import { EditorStorageAdapter } from "./browser.js";
 import {
   E as EditorAutosaveOptions,
@@ -1925,9 +1925,9 @@ import {
   h as EditorPersistenceEventHandler,
   b as EditorConflictStorageAdapter,
   k as EditorPersistenceState,
-} from "./controller-types-lCZA_KuC.js";
-export { a as EditorAutosaveRetryOptions } from "./controller-types-lCZA_KuC.js";
-import { a as EditorSession, j as EditorSessionState } from "./session-C35AZC2G.js";
+} from "./controller-types-[hash].js";
+export { a as EditorAutosaveRetryOptions } from "./controller-types-[hash].js";
+import { a as EditorSession, j as EditorSessionState } from "./session-[hash].js";
 import { EditorCommandDefinition } from "./hotkeys.js";
 import { EditorTreeState, EditorTreeNodeId } from "./tree.js";
 import "./aspects.js";
@@ -2072,13 +2072,13 @@ import {
   E as EditorRuntimeOptions,
   R as ResetEditorRuntimeOptions,
   a as EditorRuntimeSelection,
-} from "./types-B6LlmGUo.js";
+} from "./types-[hash].js";
 export {
   c as EditorRuntimeStatus,
   e as EditorRuntimeUpdateContext,
   f as EditorRuntimeValidationIssue,
   g as EditorRuntimeValidator,
-} from "./types-B6LlmGUo.js";
+} from "./types-[hash].js";
 import { EditorChangeOrigin } from "./aspects.js";
 import { EditorHotkeyMap, EditorCommandDefinition } from "./hotkeys.js";
 import "./history.js";
@@ -2373,7 +2373,7 @@ export {
 };
 ```
 
-## session-C35AZC2G.d.ts
+## session-[hash].d.ts
 
 ```ts
 import {
@@ -2381,8 +2381,8 @@ import {
   s as EditorRuntimeStateUpdater,
   E as EditorAutosaveOptions,
   j as EditorPersistenceScheduler,
-} from "./controller-types-lCZA_KuC.js";
-import { b as EditorRuntimeState } from "./types-B6LlmGUo.js";
+} from "./controller-types-[hash].js";
+import { b as EditorRuntimeState } from "./types-[hash].js";
 import { EditorTelemetry } from "./telemetry.js";
 
 type EditorSessionErrorKind =
@@ -2533,7 +2533,7 @@ export {
 ## session.d.ts
 
 ```ts
-import { E as EditorSessionStore } from "./session-C35AZC2G.js";
+import { E as EditorSessionStore } from "./session-[hash].js";
 export {
   a as EditorSession,
   b as EditorSessionCodec,
@@ -2548,10 +2548,10 @@ export {
   k as createEditorSession,
   l as createMemoryEditorSessionStore,
   t as toEditorSessionError,
-} from "./session-C35AZC2G.js";
-import "./controller-types-lCZA_KuC.js";
+} from "./session-[hash].js";
+import "./controller-types-[hash].js";
 import "./browser.js";
-import "./types-B6LlmGUo.js";
+import "./types-[hash].js";
 import "./aspects.js";
 import "./history.js";
 import "./serialization.js";
@@ -2782,7 +2782,7 @@ export {
 import {
   d as EditorOperationLogMigrations,
   b as EditorOperationLogAdapter,
-} from "./types-BTCvOO9F.js";
+} from "./types-[hash].js";
 import {
   EditorDocumentMigrations,
   EditorParseIssue,
@@ -2791,7 +2791,7 @@ import {
 import "./aspects.js";
 import "./hotkeys.js";
 import "./history.js";
-import "./types-B6LlmGUo.js";
+import "./types-[hash].js";
 import "./telemetry.js";
 
 type EditorAdapterCheckSeverity = "error" | "warning";
@@ -2979,92 +2979,13 @@ export {
 };
 ```
 
-## types-B6LlmGUo.d.ts
-
-```ts
-import { EditorChangeOrigin, EditorAspectSnapshot, EditorAspectDefinition } from "./aspects.js";
-import { EditorSnapshotHistory, EditorSnapshotHistoryOptions } from "./history.js";
-import { EditorParseIssue } from "./serialization.js";
-import { EditorTelemetry } from "./telemetry.js";
-
-type EditorRuntimeStatus = "clean" | "dirty";
-type EditorRuntimeSelection<TSelection = unknown> = TSelection | null;
-type EditorRuntimeUpdateContext<TDocument, TSelection = unknown> = {
-  readonly document: TDocument;
-  readonly selection: EditorRuntimeSelection<TSelection>;
-  readonly revision: number;
-};
-type EditorRuntimeUpdate<TDocument, TSelection = unknown> =
-  | TDocument
-  | ((context: EditorRuntimeUpdateContext<TDocument, TSelection>) => TDocument);
-type EditorRuntimeValidationIssue = EditorParseIssue;
-type EditorRuntimeValidator<TDocument> = (
-  document: TDocument,
-) => readonly EditorRuntimeValidationIssue[];
-type EditorRuntimeOptions<TDocument, TSelection = unknown> = {
-  initialDocument: TDocument;
-  initialSelection?: EditorRuntimeSelection<TSelection>;
-  history?: EditorSnapshotHistoryOptions<TDocument>;
-  validate?: EditorRuntimeValidator<TDocument>;
-  aspects?: readonly EditorAspectDefinition<TDocument, unknown>[];
-  origin?: EditorChangeOrigin;
-  /** Opt-in telemetry for validation summaries and the operations built on this Runtime. */
-  telemetry?: EditorTelemetry;
-};
-declare class EditorRuntimeStateIdentity {
-  private readonly __editorRuntimeStateIdentity;
-}
-/**
- * Opaque Runtime state created and changed through the Runtime factory and transitions.
- *
- * Do not construct, copy with object spread, or deserialize Runtime state. Persistence restores
- * documents through Runtime transitions instead of restoring this state value.
- */
-type EditorRuntimeState<TDocument, TSelection = unknown> = EditorRuntimeStateIdentity & {
-  readonly document: TDocument;
-  readonly selection: EditorRuntimeSelection<TSelection>;
-  readonly history: EditorSnapshotHistory<TDocument>;
-  readonly revision: number;
-  readonly savedRevision: number;
-  readonly status: EditorRuntimeStatus;
-  readonly canUndo: boolean;
-  readonly canRedo: boolean;
-  readonly issues: readonly EditorRuntimeValidationIssue[];
-  readonly aspectSnapshot: EditorAspectSnapshot<TDocument>;
-  readonly origin?: EditorChangeOrigin;
-};
-type CommitEditorRuntimeOptions<TSelection = unknown> = {
-  selection?: EditorRuntimeSelection<TSelection>;
-  origin?: EditorChangeOrigin;
-  markSaved?: boolean;
-};
-type ResetEditorRuntimeOptions<TSelection = unknown> = {
-  selection?: EditorRuntimeSelection<TSelection>;
-  origin?: EditorChangeOrigin;
-  markSaved?: boolean;
-};
-
-export type {
-  CommitEditorRuntimeOptions as C,
-  EditorRuntimeOptions as E,
-  ResetEditorRuntimeOptions as R,
-  EditorRuntimeSelection as a,
-  EditorRuntimeState as b,
-  EditorRuntimeStatus as c,
-  EditorRuntimeUpdate as d,
-  EditorRuntimeUpdateContext as e,
-  EditorRuntimeValidationIssue as f,
-  EditorRuntimeValidator as g,
-};
-```
-
-## types-BTCvOO9F.d.ts
+## types-[hash].d.ts
 
 ```ts
 import { EditorChangeOrigin } from "./aspects.js";
 import { EditorHotkeyMap } from "./hotkeys.js";
 import { EditorTransactionHistory } from "./history.js";
-import { b as EditorRuntimeState, E as EditorRuntimeOptions } from "./types-B6LlmGUo.js";
+import { b as EditorRuntimeState, E as EditorRuntimeOptions } from "./types-[hash].js";
 import { EditorParseIssue } from "./serialization.js";
 
 type EditorOperation<TDocument, TSelection = unknown> = {
@@ -3203,6 +3124,85 @@ export type {
   EditorOperationRuntimeState as j,
   ReplaceEditorOperationRuntimeCoreStateOptions as k,
   SerializedEditorOperationLog as l,
+};
+```
+
+## types-[hash].d.ts
+
+```ts
+import { EditorChangeOrigin, EditorAspectSnapshot, EditorAspectDefinition } from "./aspects.js";
+import { EditorSnapshotHistory, EditorSnapshotHistoryOptions } from "./history.js";
+import { EditorParseIssue } from "./serialization.js";
+import { EditorTelemetry } from "./telemetry.js";
+
+type EditorRuntimeStatus = "clean" | "dirty";
+type EditorRuntimeSelection<TSelection = unknown> = TSelection | null;
+type EditorRuntimeUpdateContext<TDocument, TSelection = unknown> = {
+  readonly document: TDocument;
+  readonly selection: EditorRuntimeSelection<TSelection>;
+  readonly revision: number;
+};
+type EditorRuntimeUpdate<TDocument, TSelection = unknown> =
+  | TDocument
+  | ((context: EditorRuntimeUpdateContext<TDocument, TSelection>) => TDocument);
+type EditorRuntimeValidationIssue = EditorParseIssue;
+type EditorRuntimeValidator<TDocument> = (
+  document: TDocument,
+) => readonly EditorRuntimeValidationIssue[];
+type EditorRuntimeOptions<TDocument, TSelection = unknown> = {
+  initialDocument: TDocument;
+  initialSelection?: EditorRuntimeSelection<TSelection>;
+  history?: EditorSnapshotHistoryOptions<TDocument>;
+  validate?: EditorRuntimeValidator<TDocument>;
+  aspects?: readonly EditorAspectDefinition<TDocument, unknown>[];
+  origin?: EditorChangeOrigin;
+  /** Opt-in telemetry for validation summaries and the operations built on this Runtime. */
+  telemetry?: EditorTelemetry;
+};
+declare class EditorRuntimeStateIdentity {
+  private readonly __editorRuntimeStateIdentity;
+}
+/**
+ * Opaque Runtime state created and changed through the Runtime factory and transitions.
+ *
+ * Do not construct, copy with object spread, or deserialize Runtime state. Persistence restores
+ * documents through Runtime transitions instead of restoring this state value.
+ */
+type EditorRuntimeState<TDocument, TSelection = unknown> = EditorRuntimeStateIdentity & {
+  readonly document: TDocument;
+  readonly selection: EditorRuntimeSelection<TSelection>;
+  readonly history: EditorSnapshotHistory<TDocument>;
+  readonly revision: number;
+  readonly savedRevision: number;
+  readonly status: EditorRuntimeStatus;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
+  readonly issues: readonly EditorRuntimeValidationIssue[];
+  readonly aspectSnapshot: EditorAspectSnapshot<TDocument>;
+  readonly origin?: EditorChangeOrigin;
+};
+type CommitEditorRuntimeOptions<TSelection = unknown> = {
+  selection?: EditorRuntimeSelection<TSelection>;
+  origin?: EditorChangeOrigin;
+  markSaved?: boolean;
+};
+type ResetEditorRuntimeOptions<TSelection = unknown> = {
+  selection?: EditorRuntimeSelection<TSelection>;
+  origin?: EditorChangeOrigin;
+  markSaved?: boolean;
+};
+
+export type {
+  CommitEditorRuntimeOptions as C,
+  EditorRuntimeOptions as E,
+  ResetEditorRuntimeOptions as R,
+  EditorRuntimeSelection as a,
+  EditorRuntimeState as b,
+  EditorRuntimeStatus as c,
+  EditorRuntimeUpdate as d,
+  EditorRuntimeUpdateContext as e,
+  EditorRuntimeValidationIssue as f,
+  EditorRuntimeValidator as g,
 };
 ```
 
