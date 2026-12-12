@@ -117,6 +117,36 @@ const adapter: EditorDocumentAdapter<Document> = {
 
 Internal, non-persisted shapes do not need migration machinery merely because they are TypeScript types.
 
+### Reading unknown input
+
+`adapter.read` and other import paths (operation logs, clipboard payloads) receive `unknown`. The path-addressed readers check one field each and throw `EditorJsonParseError` with a single `{ path, message }` issue, which `readEditorDocument` and specialization error wrappers already understand.
+
+```ts
+import {
+  joinEditorParsePath,
+  readOptionalEditorInput,
+  requireEditorArray,
+  requireEditorRecord,
+  requireEditorString,
+} from "@moenarch/editor-core/serialization";
+
+function readItem(input: unknown, path: string) {
+  const item = requireEditorRecord(input, path);
+  return {
+    id: requireEditorString(item.id, joinEditorParsePath(path, "id"), { nonEmpty: true }),
+    label: readOptionalEditorInput(
+      item.label,
+      joinEditorParsePath(path, "label"),
+      requireEditorString,
+    ),
+  };
+}
+```
+
+Paths are dotted from an empty root (`items.0.id`). `nonEmpty: true` rejects `""`; `nonEmpty: "trimmed"` also rejects whitespace. Pass `message` to keep specialization wording. Domain-valued fields (blend modes, easing names, port types) stay in the specialization, built on `throwEditorParseIssue`.
+
+Migrating hand-rolled readers (`withPath`/`joinPath`, `requiredString`, `optionalNumber`, `requireFiniteNumber`, ...): replace each helper with its core equivalent and keep the specialization's error class by mapping `EditorJsonParseError` where it already does. Two behaviors to check in existing tests: `requireEditorStringArray` reports the array's own path (compose `requireEditorArray` with `requireEditorString` for per-element paths), and `nonEmpty: true` does not trim. Compatibility evidence: `src/serialization.test.ts` ("path-addressed input readers").
+
 ## Generic entities and trees
 
 The entity helpers are optional. Use them when a consumer has stable IDs and hierarchy, without requiring the consumer to adopt a universal editor document.
