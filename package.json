@@ -172,12 +172,12 @@
     "verify": "bun run verify:release"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@storybook/addon-vitest": "10.6.10",
     "@storybook/react-vite": "10.6.10",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-query": "5.108.7",
-    "@types/node": "25.9.12",
+    "@types/node": "25.9.13",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
