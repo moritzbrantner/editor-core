@@ -5,8 +5,38 @@ not unpublished; there is no publish workflow and no npm token or trusted-publis
 
 ## Consuming
 
-Consumers install a commit-pinned git dependency and list it in `trustedDependencies`, so bun runs
-the package's `prepare` script:
+Consumers pin a distribution commit from the `dist/editor-core` branch
+(`github:moritzbrantner/editor-core#<dist-commit-sha>`); see "Installing from git" in the README.
+
+## Distribution commits
+
+`bun run dist:git` builds and packs the package, then turns the tarball contents into a commit on
+`dist/editor-core` (`scripts/publish-git-dist.ts`):
+
+- The manifest drops `scripts` (including `prepare`) and `devDependencies`; `exports`, `types`,
+  `main`, dependencies and peer dependencies stay. Dependencies that only resolve in a workspace
+  (`workspace:`, `catalog:`, `link:`, `file:`) fail the run.
+- The new commit's parent is the previous branch tip, so the branch only fast-forwards. When the
+  packed contents are unchanged, the previous commit is kept and nothing is pushed.
+- Before pushing, the commit is installed into a scratch consumer as a `git+file://` dependency
+  with `--ignore-scripts` and without trusting it; every `main`/`types`/`exports` target must
+  exist, and every export must resolve and import under Node (peer dependencies installed).
+- `target/git-dist/git-dist.json` records the source commit, distribution commit, parent and the
+  `github:` specifier.
+
+The `Package distribution` workflow runs `bun run dist:git --push` on every push to `main` (and on
+manual dispatch from `main`); pull requests only prepare and verify the commit. Without `--push`
+the script never writes to the remote.
+
+Sibling single-package repositories reuse the same path: copy `scripts/publish-git-dist.ts`, its
+test and `.github/workflows/package-dist.yml` verbatim and add the `dist:git` script. Everything
+package-specific comes from `package.json` (`name` for the branch, `repository` for the `github:`
+specifier, `exports` and `peerDependencies` for verification).
+
+## Source-commit installs
+
+Installing a source commit still works for trusted dependencies: list it in `trustedDependencies`,
+so bun runs the package's `prepare` script:
 
 ```json
 {

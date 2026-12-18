@@ -8,19 +8,47 @@ It intentionally does **not** define graph, workflow, timeline, media, or collab
 
 ## Install
 
-The package is not published to npm for now (earlier versions stay on npm). Install it as a
-commit-pinned git dependency and trust it so its `prepare` script can build `dist`:
+The package is not published to npm for now (earlier versions stay on npm). Install it from git,
+as described below.
+
+### Installing from git
+
+Every push to `main` publishes the built package as a commit on the
+[`dist/editor-core`](https://github.com/moritzbrantner/editor-core/tree/dist/editor-core) branch.
+A distribution commit holds exactly the packed package (`package.json`, `dist`, `README.md`,
+`LICENSE`), so it installs without a build step, needs no `trustedDependencies`, and also works as
+a transitive dependency. Pin one of its commits:
 
 ```json
 {
   "dependencies": {
-    "@moenarch/editor-core": "git+https://github.com/moritzbrantner/editor-core.git#<commit-sha>"
-  },
-  "trustedDependencies": ["@moenarch/editor-core"]
+    "@moenarch/editor-core": "github:moritzbrantner/editor-core#<dist-commit-sha>"
+  }
 }
 ```
 
-Pin a commit from `main`; bump the SHA to upgrade.
+Take the SHA from the tip of `dist/editor-core` (or from the `git-dist.json` summary of the
+`Package distribution` workflow run for the source commit you want); the commit message names its
+source commit. Bump the SHA to upgrade. The branch only fast-forwards, so pinned commits stay
+reachable.
+
+Disable Renovate digest updates for dist-pinned packages: Renovate updates a `github:` digest to
+the tip of the repository's default branch (`main`, i.e. source, not a distribution commit):
+
+```json
+{
+  "packageRules": [
+    {
+      "matchPackageNames": ["@moenarch/editor-core"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}
+```
+
+Source commits from `main` remain installable only as trusted dependencies whose `prepare` script
+builds `dist` (`"trustedDependencies": ["@moenarch/editor-core"]`); prefer distribution commits.
 
 The root entrypoint is framework-free. React helpers are available from `@moenarch/editor-core/react`.
 

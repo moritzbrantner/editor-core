@@ -43,7 +43,7 @@ Review the resulting diff before committing.
 
 ## Releases
 
-`docs/release.md` describes the release model. The package is not published to npm; consumers pin
-a commit from `main` as a git dependency, and the `prepare` script builds `dist` during that
-install. Record changes in `CHANGELOG.md` under `Unreleased` and run `bun run verify:release`
+`docs/release.md` describes the release model. The package is not published to npm; every push to
+`main` publishes a prebuilt distribution commit on `dist/editor-core`, and consumers pin one of
+those commits as a git dependency. Record changes in `CHANGELOG.md` under `Unreleased` and run `bun run verify:release`
 before merging public package changes.
