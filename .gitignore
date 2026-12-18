@@ -12,3 +12,4 @@ performance-results/
 /.agent-loop/
 /.agent-loop/verification/
 __pycache__/
+target/
