@@ -91,7 +91,7 @@ export function undoEditorRuntime<TDocument, TSelection = unknown>(
   options: { origin?: EditorChangeOrigin } = {},
 ): EditorRuntimeState<TDocument, TSelection> {
   const runtimeOptions = getRuntimeStateOptions(state);
-  const history = undoEditorSnapshotHistory(state.history);
+  const history = undoEditorSnapshotHistory(state.history, runtimeOptions.history);
   if (history.present === state.history.present) {
     return withRuntimeFlags(
       {
@@ -117,7 +117,7 @@ export function redoEditorRuntime<TDocument, TSelection = unknown>(
   options: { origin?: EditorChangeOrigin } = {},
 ): EditorRuntimeState<TDocument, TSelection> {
   const runtimeOptions = getRuntimeStateOptions(state);
-  const history = redoEditorSnapshotHistory(state.history);
+  const history = redoEditorSnapshotHistory(state.history, runtimeOptions.history);
   if (history.present === state.history.present) {
     return withRuntimeFlags(
       {

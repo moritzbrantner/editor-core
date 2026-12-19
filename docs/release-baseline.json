@@ -46,8 +46,8 @@
         "assertEditorOperationLogAdapter": "dddf00629a392b15",
         "beginEditorInteraction": "7b4b54eeba3be24d",
         "cancelEditorInteraction": "2ed9b38d21e1bdbc",
-        "canRedoEditorHistory": "7086703695b4ff0d",
-        "canUndoEditorHistory": "59e23f684a6dd39a",
+        "canRedoEditorHistory": "3773c5af5eaebe48",
+        "canUndoEditorHistory": "be358dee9185d9ba",
         "checkEditorDocumentAdapter": "d91ef27e65c94121",
         "checkEditorOperationLogAdapter": "060731f68c008d36",
         "clearEditorPersistenceConflict": "749597cb52f8f99a",
@@ -56,7 +56,7 @@
         "commitEditorInteractionOperation": "05668319a4a8bd8b",
         "commitEditorRuntime": "226fd6e4b51ffe30",
         "CommitEditorRuntimeOptions": "5b7c0f64cc464b5d",
-        "commitEditorSnapshotHistory": "093001814994c0de",
+        "commitEditorSnapshotHistory": "f4fa84beaa08138f",
         "countEditorTelemetryIssues": "b52e592b0cbc9723",
         "createBrowserClipboardAdapter": "3e3a06e724f6c9a3",
         "createBrowserDownloadAdapter": "1ebad2ca9b0cd169",
@@ -78,7 +78,7 @@
         "createEditorRuntimeCommands": "e3535708bb88ca41",
         "createEditorRuntimeConflictPersistenceController": "70331ab904ebd261",
         "createEditorRuntimePersistenceController": "7dda2f0b5718b23e",
-        "createEditorSnapshotHistory": "359dfd5a4654405b",
+        "createEditorSnapshotHistory": "197d6dcbfe02770c",
         "createEditorSnapshotHistoryCommands": "98b4122c85105c4c",
         "createEditorTelemetry": "f15602883faade02",
         "createEditorTelemetryRecorder": "1000b1e8d44bb769",
@@ -211,11 +211,14 @@
         "editorSelectionFromTreeNode": "493bdeb0f4d303f1",
         "EditorSize": "63720c4bbbe7f0e1",
         "EditorSnapResult": "ff7f576ca3e706fe",
-        "EditorSnapshotHistory": "9ff9ecd31a9ea480",
+        "EditorSnapshotHistory": "3f46310ca6735e05",
         "EditorSnapshotHistoryCommandId": "cb0216b0d66dc340",
         "EditorSnapshotHistoryCommandRunContext": "2839af0fefe5d949",
         "EditorSnapshotHistoryCommandsOptions": "6eeb95a4642f4dbf",
-        "EditorSnapshotHistoryOptions": "3bc5cd24547cca14",
+        "EditorSnapshotHistoryCommitOptions": "28000e1b0f369fa0",
+        "EditorSnapshotHistoryInput": "cb400ccba5af9b66",
+        "EditorSnapshotHistoryOptions": "366eb4bcbbb6a3ad",
+        "EditorSnapshotHistorySelection": "4f0d7290288ff625",
         "EditorSnapTarget": "5f548b363de2f6c6",
         "EditorStorageAdapter": "b7cafcae88b1614a",
         "EditorTelemetry": "9d0fd5c023e6c0cf",
@@ -306,9 +309,10 @@
         "readEditorOperationLog": "b1a4bba10217d457",
         "ReadEditorOperationLogOptions": "1cb32e2e09c30be9",
         "readOptionalEditorInput": "6478aa0ecef7cc82",
+        "recordEditorSnapshotHistorySelectionAfter": "ec1ba1c95d58168f",
         "redoEditorOperationRuntime": "3b73a48178e09fcf",
         "redoEditorRuntime": "56b17b2bbce6743a",
-        "redoEditorSnapshotHistory": "c14725b17e10ee3c",
+        "redoEditorSnapshotHistory": "13484b9afdfe3ea1",
         "redoEditorTransactionHistory": "697a5d1874966a0c",
         "removeEditorEntityFromSelection": "b60ddba6c41f1f5a",
         "replaceEditorOperationRuntimeCoreState": "239691a3a83b666c",
@@ -321,7 +325,7 @@
         "requireEditorStringArray": "1f1926214f6c4218",
         "resetEditorRuntime": "67dc135d0312a1ec",
         "ResetEditorRuntimeOptions": "0defbab0cb86f6e1",
-        "resetEditorSnapshotHistory": "1f319cc600f38dfb",
+        "resetEditorSnapshotHistory": "596d4e609b88ff1f",
         "resolveEditorAspects": "577cab2ea6b06fc3",
         "ResolveEditorAspectsOptions": "57147ecaa1a7e831",
         "resolveEditorCommands": "98a26edbd3c10783",
@@ -358,7 +362,7 @@
         "toggleEditorTreeNode": "07bec0d1a9b86000",
         "undoEditorOperationRuntime": "93d45bbd08d5be6c",
         "undoEditorRuntime": "9c28d2912bc27276",
-        "undoEditorSnapshotHistory": "58eed5c3f549e2ec",
+        "undoEditorSnapshotHistory": "e3501ce2ce899ade",
         "undoEditorTransactionHistory": "05d50fa0e6436dbd",
         "unionEditorBounds": "97b5fc15ba559084",
         "updateEditorInteractionPreview": "303ec130befa1484",
@@ -368,8 +372,8 @@
         "writeEditorClipboardJson": "fe39d68af8303a55",
         "zoomEditorViewportAtPoint": "0b10581a7ca31326"
       },
-      "jsGzipBytes": 29462,
-      "dtsBytes": 90345
+      "jsGzipBytes": 30256,
+      "dtsBytes": 95260
     },
     "./aspects": {
       "kind": "core",
@@ -390,26 +394,30 @@
     "./history": {
       "kind": "core",
       "api": {
-        "canRedoEditorHistory": "7086703695b4ff0d",
-        "canUndoEditorHistory": "59e23f684a6dd39a",
-        "commitEditorSnapshotHistory": "093001814994c0de",
-        "createEditorSnapshotHistory": "359dfd5a4654405b",
+        "canRedoEditorHistory": "3773c5af5eaebe48",
+        "canUndoEditorHistory": "be358dee9185d9ba",
+        "commitEditorSnapshotHistory": "f4fa84beaa08138f",
+        "createEditorSnapshotHistory": "197d6dcbfe02770c",
         "createEditorTransactionHistory": "66378403f26913c3",
         "defaultEditorHistoryLimit": "00329c7f722e0a57",
-        "EditorSnapshotHistory": "9ff9ecd31a9ea480",
-        "EditorSnapshotHistoryOptions": "3bc5cd24547cca14",
+        "EditorSnapshotHistory": "3f46310ca6735e05",
+        "EditorSnapshotHistoryCommitOptions": "28000e1b0f369fa0",
+        "EditorSnapshotHistoryInput": "cb400ccba5af9b66",
+        "EditorSnapshotHistoryOptions": "366eb4bcbbb6a3ad",
+        "EditorSnapshotHistorySelection": "4f0d7290288ff625",
         "EditorTransaction": "507dc8d361227a28",
         "EditorTransactionHistory": "3696f27a46e5ab2a",
         "EditorTransactionHistoryResult": "3260256c8a491f93",
         "pushEditorTransactionHistory": "60f5ba6760e5feca",
-        "redoEditorSnapshotHistory": "c14725b17e10ee3c",
+        "recordEditorSnapshotHistorySelectionAfter": "ec1ba1c95d58168f",
+        "redoEditorSnapshotHistory": "13484b9afdfe3ea1",
         "redoEditorTransactionHistory": "697a5d1874966a0c",
-        "resetEditorSnapshotHistory": "1f319cc600f38dfb",
-        "undoEditorSnapshotHistory": "58eed5c3f549e2ec",
+        "resetEditorSnapshotHistory": "596d4e609b88ff1f",
+        "undoEditorSnapshotHistory": "e3501ce2ce899ade",
         "undoEditorTransactionHistory": "05d50fa0e6436dbd"
       },
-      "jsGzipBytes": 1051,
-      "dtsBytes": 4085
+      "jsGzipBytes": 1838,
+      "dtsBytes": 8861
     },
     "./json": {
       "kind": "core",
@@ -472,8 +480,8 @@
         "EditorDocumentAdapterCheckCase": "7c45d2704ea120f1",
         "EditorOperationLogAdapterCheckCase": "29d688a9bb1df7e3"
       },
-      "jsGzipBytes": 14759,
-      "dtsBytes": 31271
+      "jsGzipBytes": 15538,
+      "dtsBytes": 36047
     },
     "./conformance": {
       "kind": "optional",
@@ -578,8 +586,8 @@
         "getRunnableEditorCommands": "2ea22255a841c6ca",
         "resolveEditorCommands": "98a26edbd3c10783"
       },
-      "jsGzipBytes": 6079,
-      "dtsBytes": 19041
+      "jsGzipBytes": 6855,
+      "dtsBytes": 23817
     },
     "./constraints": {
       "kind": "core",
@@ -644,8 +652,8 @@
         "undoEditorRuntime": "9c28d2912bc27276",
         "validateEditorRuntime": "28ada8e459c8ebd1"
       },
-      "jsGzipBytes": 8686,
-      "dtsBytes": 29021
+      "jsGzipBytes": 9464,
+      "dtsBytes": 33797
     },
     "./indexes": {
       "kind": "core",
@@ -669,8 +677,8 @@
         "isEditorInteractionActive": "e1b5f4271efb6af0",
         "updateEditorInteractionPreview": "303ec130befa1484"
       },
-      "jsGzipBytes": 13867,
-      "dtsBytes": 30674
+      "jsGzipBytes": 14643,
+      "dtsBytes": 35450
     },
     "./operations": {
       "kind": "core",
@@ -704,8 +712,8 @@
         "serializeEditorOperationLog": "c73d7bbc57487da6",
         "undoEditorOperationRuntime": "93d45bbd08d5be6c"
       },
-      "jsGzipBytes": 13568,
-      "dtsBytes": 33394
+      "jsGzipBytes": 14344,
+      "dtsBytes": 38170
     },
     "./persistence": {
       "kind": "core",
@@ -749,8 +757,8 @@
         "SaveEditorRuntimePersistenceOptions": "5706f80b7e547420",
         "SaveEditorRuntimePersistenceResult": "7a6248dc94811815"
       },
-      "jsGzipBytes": 12688,
-      "dtsBytes": 37523
+      "jsGzipBytes": 13465,
+      "dtsBytes": 42299
     },
     "./telemetry": {
       "kind": "core",
@@ -800,8 +808,8 @@
         "LocalStorageEditorSessionStoreOptions": "88e3d3b772ec5ec7",
         "toEditorSessionError": "27469d22d6781501"
       },
-      "jsGzipBytes": 15950,
-      "dtsBytes": 40233
+      "jsGzipBytes": 16729,
+      "dtsBytes": 45009
     },
     "./patches": {
       "kind": "core",
@@ -830,8 +838,8 @@
         "resolveEditorPluginCommands": "059d77f7948c05ae",
         "resolveEditorPluginRuntimeOptions": "ec1a77be4831146b"
       },
-      "jsGzipBytes": 7156,
-      "dtsBytes": 37976
+      "jsGzipBytes": 7928,
+      "dtsBytes": 42752
     },
     "./selection": {
       "kind": "core",
@@ -925,8 +933,8 @@
         "UsePersistentEditorRuntimeOptions": "5eb7b6ad6adcdfec",
         "UsePersistentEditorRuntimeResult": "c47ab7255f27a82d"
       },
-      "jsGzipBytes": 15648,
-      "dtsBytes": 49717
+      "jsGzipBytes": 16428,
+      "dtsBytes": 54493
     }
   },
   "packedFiles": {
@@ -988,6 +996,6 @@
     "package.json": 1,
     "README.md": 1
   },
-  "packedBytes": 59712,
-  "unpackedBytes": 301608
+  "packedBytes": 63670,
+  "unpackedBytes": 314361
 }

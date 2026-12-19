@@ -11,6 +11,7 @@ import {
   redoEditorTransactionHistory,
   undoEditorSnapshotHistory,
   undoEditorTransactionHistory,
+  type EditorSnapshotHistory,
   type EditorTransactionHistory,
 } from "./history.js";
 import {
@@ -187,6 +188,73 @@ describe("editor conformance", () => {
 
   test("accepts transaction history that restores selection on undo and redo", () => {
     expect(checkEditorConformanceSuite(createSelectionSuite())).toEqual({ ok: true, issues: [] });
+  });
+
+  test("accepts snapshot history with per-entry selections and coalesced, cancelled gestures", () => {
+    type SnapshotSelectionHistory = EditorSnapshotHistory<Document, Selection>;
+    const initialSelection: Selection = { id: "initial" };
+    const selectionOf = (history: SnapshotSelectionHistory) =>
+      history.selection ?? initialSelection;
+    const suite: EditorConformanceSuite<
+      Document,
+      Action,
+      SnapshotSelectionHistory,
+      never,
+      never,
+      Selection
+    > = {
+      createDocument: (): Document => ({ value: 0 }),
+      actions: [{ delta: 1 }, { delta: 2 }],
+      apply: applyAction,
+      history: {
+        create: (document) => createEditorSnapshotHistory<Document, Selection>(document),
+        apply(history, action) {
+          // Each action is a drag: two transient frames, then one committed entry.
+          const target = applyAction(history.present, action);
+          let next = commitEditorSnapshotHistory(
+            history,
+            { value: target.value - 0.5 },
+            {
+              transient: true,
+            },
+          );
+          next = commitEditorSnapshotHistory(
+            next,
+            { value: target.value - 0.25 },
+            {
+              transient: true,
+            },
+          );
+          return commitEditorSnapshotHistory(next, target, {
+            selectionBefore: selectionOf(history),
+            selectionAfter: { id: `value-${target.value}` },
+          });
+        },
+        undo: (history) => undoEditorSnapshotHistory(history),
+        redo: (history) => redoEditorSnapshotHistory(history),
+        getDocument: (history) => history.present,
+        getSelection: selectionOf,
+      },
+      interactions: {
+        cancelled: [
+          {
+            name: "drag",
+            cancel(history) {
+              const dragged = commitEditorSnapshotHistory(
+                history,
+                { value: 99 },
+                {
+                  transient: true,
+                },
+              );
+              return commitEditorSnapshotHistory(dragged, dragged.gestureStart ?? dragged.present);
+            },
+          },
+        ],
+      },
+    };
+
+    expect(checkEditorConformanceSuite(suite)).toEqual({ ok: true, issues: [] });
   });
 
   test("detects in-place document mutation", () => {

@@ -103,7 +103,9 @@ export function createEditorSnapshotHistoryCommands<TDocument>(
         id: "undo",
         label: defaultEditorSnapshotHistoryCommandLabels.undo,
         run: async (context, event) => {
-          context.setHistory(undoEditorSnapshotHistory);
+          context.setHistory((history) =>
+            undoEditorSnapshotHistory(history, context.historyOptions),
+          );
           await context.onRun?.({ event, id: "undo" });
         },
       },
@@ -113,7 +115,9 @@ export function createEditorSnapshotHistoryCommands<TDocument>(
         id: "redo",
         label: defaultEditorSnapshotHistoryCommandLabels.redo,
         run: async (context, event) => {
-          context.setHistory(redoEditorSnapshotHistory);
+          context.setHistory((history) =>
+            redoEditorSnapshotHistory(history, context.historyOptions),
+          );
           await context.onRun?.({ event, id: "redo" });
         },
       },
