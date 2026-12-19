@@ -30,7 +30,7 @@ import {
   assertEditorOperationLogAdapter,
   checkEditorDocumentAdapter,
   checkEditorOperationLogAdapter
-} from "./chunk-3YP4HRNQ.js";
+} from "./chunk-HAHHYRVN.js";
 import {
   collapseEditorTreeNode,
   createEditorTreeState,
@@ -55,7 +55,7 @@ import {
   createEditorInteractionSession,
   isEditorInteractionActive,
   updateEditorInteractionPreview
-} from "./chunk-2ZMYBOEG.js";
+} from "./chunk-OC4NYAUX.js";
 import {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -69,7 +69,7 @@ import {
   replaceEditorOperationRuntimeCoreState,
   serializeEditorOperationLog,
   undoEditorOperationRuntime
-} from "./chunk-LYRP5JME.js";
+} from "./chunk-6KICRAJO.js";
 import {
   EditorJsonParseError,
   EditorMigrationError,
@@ -104,7 +104,7 @@ import {
   normalizeEditorAutosaveOptions,
   saveEditorRuntimeConflictPersistence,
   saveEditorRuntimePersistence
-} from "./chunk-PHNC3EUJ.js";
+} from "./chunk-ZSJPEIYS.js";
 import {
   commitEditorRuntime,
   createEditorDocumentIoCommands,
@@ -120,13 +120,13 @@ import {
   setEditorRuntimeSelection,
   undoEditorRuntime,
   validateEditorRuntime
-} from "./chunk-PULYLJYX.js";
+} from "./chunk-PDFCKNYQ.js";
 import {
   createEditorPluginRegistry,
   getEditorPluginDiagnostics,
   resolveEditorPluginCommands,
   resolveEditorPluginRuntimeOptions
-} from "./chunk-QJHCOAPA.js";
+} from "./chunk-GTRPE57V.js";
 import {
   createEditorAspect,
   getEditorResolvedAspect,
@@ -153,7 +153,7 @@ import {
   getEditorCommandDiagnostics,
   getRunnableEditorCommands,
   resolveEditorCommands
-} from "./chunk-HJNIZHTH.js";
+} from "./chunk-H3OXPUIM.js";
 import {
   countEditorTelemetryIssues,
   createEditorTelemetry,
@@ -192,12 +192,13 @@ import {
   createEditorTransactionHistory,
   defaultEditorHistoryLimit,
   pushEditorTransactionHistory,
+  recordEditorSnapshotHistorySelectionAfter,
   redoEditorSnapshotHistory,
   redoEditorTransactionHistory,
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory,
   undoEditorTransactionHistory
-} from "./chunk-LDQCXL64.js";
+} from "./chunk-P7ZJEH44.js";
 import {
   formatEditorShortcutLabel,
   getEditorHotkeyConflicts,
@@ -328,6 +329,7 @@ export {
   readEditorJsonFile,
   readEditorOperationLog,
   readOptionalEditorInput,
+  recordEditorSnapshotHistorySelectionAfter,
   redoEditorOperationRuntime,
   redoEditorRuntime,
   redoEditorSnapshotHistory,

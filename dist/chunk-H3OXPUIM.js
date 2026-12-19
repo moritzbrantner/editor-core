@@ -5,7 +5,7 @@ import {
   redoEditorSnapshotHistory,
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory
-} from "./chunk-LDQCXL64.js";
+} from "./chunk-P7ZJEH44.js";
 import {
   getEditorHotkeyConflicts,
   isEditorEditableTarget,
@@ -235,7 +235,9 @@ function createEditorSnapshotHistoryCommands(options) {
         id: "undo",
         label: defaultEditorSnapshotHistoryCommandLabels.undo,
         run: async (context, event) => {
-          context.setHistory(undoEditorSnapshotHistory);
+          context.setHistory(
+            (history) => undoEditorSnapshotHistory(history, context.historyOptions)
+          );
           await context.onRun?.({ event, id: "undo" });
         }
       },
@@ -245,7 +247,9 @@ function createEditorSnapshotHistoryCommands(options) {
         id: "redo",
         label: defaultEditorSnapshotHistoryCommandLabels.redo,
         run: async (context, event) => {
-          context.setHistory(redoEditorSnapshotHistory);
+          context.setHistory(
+            (history) => redoEditorSnapshotHistory(history, context.historyOptions)
+          );
           await context.onRun?.({ event, id: "redo" });
         }
       },

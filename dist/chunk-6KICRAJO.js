@@ -5,10 +5,10 @@ import {
 import {
   commitEditorRuntime,
   createEditorRuntime
-} from "./chunk-PULYLJYX.js";
+} from "./chunk-PDFCKNYQ.js";
 import {
   createEditorCommands
-} from "./chunk-HJNIZHTH.js";
+} from "./chunk-H3OXPUIM.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";
@@ -20,7 +20,7 @@ import {
   pushEditorTransactionHistory,
   redoEditorTransactionHistory,
   undoEditorTransactionHistory
-} from "./chunk-LDQCXL64.js";
+} from "./chunk-P7ZJEH44.js";
 
 // src/operations/runtime.ts
 var operationRuntimeOptionsByState = /* @__PURE__ */ new WeakMap();

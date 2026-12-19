@@ -3,7 +3,7 @@ import {
 } from "./chunk-AP3M3U3K.js";
 import {
   createEditorCommands
-} from "./chunk-HJNIZHTH.js";
+} from "./chunk-H3OXPUIM.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";
@@ -13,7 +13,7 @@ import {
   redoEditorSnapshotHistory,
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory
-} from "./chunk-LDQCXL64.js";
+} from "./chunk-P7ZJEH44.js";
 
 // src/runtime/validation.ts
 function validateRuntimeDocument(document, options, revision) {
@@ -145,7 +145,7 @@ function commitEditorRuntime(state, update, options = {}) {
 }
 function undoEditorRuntime(state, options = {}) {
   const runtimeOptions = getRuntimeStateOptions(state);
-  const history = undoEditorSnapshotHistory(state.history);
+  const history = undoEditorSnapshotHistory(state.history, runtimeOptions.history);
   if (history.present === state.history.present) {
     return withRuntimeFlags(
       {
@@ -166,7 +166,7 @@ function undoEditorRuntime(state, options = {}) {
 }
 function redoEditorRuntime(state, options = {}) {
   const runtimeOptions = getRuntimeStateOptions(state);
-  const history = redoEditorSnapshotHistory(state.history);
+  const history = redoEditorSnapshotHistory(state.history, runtimeOptions.history);
   if (history.present === state.history.present) {
     return withRuntimeFlags(
       {
