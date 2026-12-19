@@ -22,3 +22,9 @@ Run `scripts/verification_harness.py audit` before changing verification surface
 Early selection is advisory; `full` remains the handoff gate. See `.harness/README.md`.
 <!-- verification-harness:end -->
 <!-- prettier-ignore-end -->
+
+## Design for reuse from the start
+
+Build reusable solutions by default, even when the request names only one example. Before implementing, identify the underlying problem and a materially different next use case. Design the first implementation so both use the same entry point, core logic and validation. Reuse existing tools and contracts. Keep case-specific choices in data, configuration or small, replaceable strategies. Adding a related case should not require copying the workflow or rebuilding its foundations.
+
+Exercise the shared path on both cases where feasible, document how to extend it and state any unverified limits. Avoid speculative frameworks. Only deliver a one-off, proof of concept or minimal prototype when the owner explicitly requests that scope.
