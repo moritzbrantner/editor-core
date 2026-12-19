@@ -144,6 +144,52 @@ runtime = commitEditorRuntime(runtime, { title: "Published" });
 
 Runtime state is opaque. Persist documents, not runtime objects.
 
+## Snapshot history
+
+`@moenarch/editor-core/history` keeps whole-document `past` / `present` / `future` stacks as plain, JSON-safe data. Three opt-in options cover what interactive editors need around them; histories that do not use them keep their original shape:
+
+```ts
+import {
+  commitEditorSnapshotHistory,
+  createEditorSnapshotHistory,
+  undoEditorSnapshotHistory,
+} from "@moenarch/editor-core/history";
+import { createStableEditorJsonEquals } from "@moenarch/editor-core/json";
+
+type Board = { items: string[]; viewport: { x: number; y: number; zoom: number } };
+type Selection = { ids: string[] };
+
+const options = {
+  equals: createStableEditorJsonEquals<Board>(),
+  // The viewport is view state: never an undo step, and undo/redo keep the current one.
+  withView: (document: Board, viewSource: Board) => ({
+    ...document,
+    viewport: viewSource.viewport,
+  }),
+};
+
+let history = createEditorSnapshotHistory<Board, Selection>(initialBoard, options);
+
+// Per-entry selection: undo restores `selectionBefore`, redo `selectionAfter` (as `history.selection`).
+history = commitEditorSnapshotHistory(history, withNewItem, {
+  ...options,
+  selectionBefore: { ids: [] },
+  selectionAfter: { ids: ["new"] },
+});
+
+// Gesture coalescing: transient frames update `present` without an entry; the next normal
+// commit records one entry from `history.gestureStart`, or none if the gesture ends where it began.
+history = commitEditorSnapshotHistory(history, dragFrame, { ...options, transient: true });
+history = commitEditorSnapshotHistory(history, dropped, options);
+// Cancelling a gesture: commit `history.gestureStart ?? history.present`.
+
+history = undoEditorSnapshotHistory(history, options);
+```
+
+- Selections are opaque `TSelection` values stored as given; editors prune ids to the document they show. A selection change alone never adds an entry. `recordEditorSnapshotHistorySelectionAfter` replaces the latest entry's `after` selection for editors that learn it only after committing.
+- `withView(document, viewSource)` returns `document` carrying `viewSource`'s view state. Pass the same options to `undoEditorSnapshotHistory` / `redoEditorSnapshotHistory`; the runtime and `createEditorSnapshotHistoryCommands` forward their `history` / `historyOptions` automatically.
+- Undo or redo during a gesture drops its transient frames first.
+
 ## Semantic operations
 
 Use the operation runtime when edits need labels, selection restoration, preflight checks, or repeated pointer/key interactions merged into one undo step:

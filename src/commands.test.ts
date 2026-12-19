@@ -262,6 +262,37 @@ describe("snapshot history commands", () => {
     expect(history.future).toEqual([]);
   });
 
+  test("undo and redo keep the current view with historyOptions.withView", () => {
+    type ViewDocument = { value: number; view: number };
+    const historyOptions = {
+      withView: (document: ViewDocument, viewSource: ViewDocument) => ({
+        ...document,
+        view: viewSource.view,
+      }),
+    };
+    let history = createEditorSnapshotHistory<ViewDocument>({ value: 1, view: 0 });
+    history = commitEditorSnapshotHistory(history, { value: 2, view: 0 });
+    history = { ...history, present: { value: 2, view: 9 } };
+    const setHistory = createHistorySetter(
+      () => history,
+      (nextHistory) => {
+        history = nextHistory;
+      },
+    );
+    const commands = () =>
+      createEditorSnapshotHistoryCommands({
+        getResetDocument: () => ({ value: 0, view: 0 }),
+        history,
+        historyOptions,
+        setHistory,
+      });
+
+    getCommand(commands(), "undo").run?.(event);
+    expect(history.present).toEqual({ value: 1, view: 9 });
+    getCommand(commands(), "redo").run?.(event);
+    expect(history.present).toEqual({ value: 2, view: 9 });
+  });
+
   test("reset uses the provided document, clears history, and normalizes", () => {
     let history = createEditorSnapshotHistory({ value: 1 });
     history = commitEditorSnapshotHistory(history, { value: 2 });

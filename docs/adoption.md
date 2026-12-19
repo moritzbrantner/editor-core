@@ -45,7 +45,7 @@ const commands = createEditorRuntimeCommands({
 
 Runtime state is opaque. Persist documents, not runtime state.
 
-Use snapshot history for small immutable documents. Use operation runtime when edits need semantic labels, selection restoration, preflight checks, or interaction merging.
+Use snapshot history for small immutable documents; its opt-in `selectionBefore`/`selectionAfter`, `withView` and `transient` options record selection per entry, keep view state such as a viewport out of undo, and coalesce gestures into one entry (see the README's "Snapshot history"). Use operation runtime when edits need semantic labels, selection restoration, preflight checks, or interaction merging.
 
 ## Semantic operations
 
