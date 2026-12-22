@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { createTestScheduler, flushPromises } from "../persistence/test-support.js";
-import { commitEditorRuntime, createEditorRuntime } from "../runtime.js";
+import { commitEditorRuntime, createEditorRuntime, setEditorRuntimeSelection } from "../runtime.js";
 import {
   createEditorSession,
   createMemoryEditorSessionStore,
@@ -175,6 +175,54 @@ describe("editor session", () => {
     await session.flush();
     expect(await store.read("journal")).toBeNull();
     expect(session.getState().lifecycle).toBe("saved");
+  });
+
+  test("keeps the journal of an edit made while an earlier revision is saving", async () => {
+    const memory = createMemoryEditorSessionStore();
+    let finishWrite = () => {};
+    const store: EditorSessionStore = {
+      ...memory,
+      write: async (slot, value, expected) => {
+        if (slot === "document") {
+          await new Promise<void>((resolve) => (finishWrite = resolve));
+        }
+        return memory.write(slot, value, expected);
+      },
+    };
+    const { edit, session } = setup(store, { autosave: false, journal: true });
+    await session.load();
+    edit("First");
+    const saving = session.flush();
+    await flushPromises();
+    edit("Second");
+    finishWrite();
+    expect(await saving).toBe(true);
+
+    expect(session.getState().runtime.status).toBe("dirty");
+    expect(await memory.read("journal")).toMatchObject({ value: '{"title":"Second"}' });
+  });
+
+  test("keeps unresolved journal recovery when newer edits are saved", async () => {
+    const store = createMemoryEditorSessionStore();
+    await store.write("journal", '{"title":"Draft"}');
+    const { edit, session } = setup(store, { autosave: false, journal: true });
+    await session.load();
+    edit("Newer");
+    expect(await session.flush()).toBe(true);
+
+    expect(session.getState().recovery).toMatchObject({ kind: "unsaved" });
+    expect(await store.read("journal")).toMatchObject({ value: '{"title":"Draft"}' });
+  });
+
+  test("journals once per document, not per selection change", async () => {
+    const store = createMemoryEditorSessionStore();
+    const { edit, session } = setup(store, { autosave: false, journal: true });
+    await session.load();
+    edit("Draft");
+    session.update((runtime) => setEditorRuntimeSelection(runtime, "title"));
+    await flushPromises();
+
+    expect(await store.read("journal")).toEqual({ revision: 1, value: '{"title":"Draft"}' });
   });
 
   test("notifies subscribers until unsubscribed", async () => {
