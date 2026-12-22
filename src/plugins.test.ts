@@ -120,6 +120,19 @@ describe("editor plugins", () => {
       'Duplicate command id "rename".',
     ]);
   });
+
+  test("collects more validation issues than fit in one argument list", () => {
+    const registry = createEditorPluginRegistry<null, unknown>([
+      {
+        id: "strict",
+        validators: [
+          () => Array.from({ length: 200_000 }, () => ({ message: "Invalid", path: "items" })),
+        ],
+      },
+    ]);
+    const { validate } = resolveEditorPluginRuntimeOptions(registry, { initialDocument: null });
+    expect(validate?.(null)).toHaveLength(200_000);
+  });
 });
 
 const keyboardEvent = new KeyboardEvent("keydown");
