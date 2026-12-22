@@ -59,4 +59,55 @@ describe("json", () => {
     expect(isEditorRecord([])).toBe(false);
     expect(isEditorRecord(null)).toBe(false);
   });
+
+  test("stable equality agrees with comparing stable fingerprints", () => {
+    const equals = createStableEditorJsonEquals<unknown>();
+    const values = [
+      undefined,
+      null,
+      Number.NaN,
+      0,
+      -0,
+      1,
+      "1",
+      "",
+      true,
+      () => 1,
+      [],
+      [undefined],
+      [null],
+      [null, null],
+      Array.from({ length: 2 }),
+      Object.assign([], { 1: 1 }),
+      [2, 1],
+      [[1], { a: 1 }],
+      [[1], { a: 2 }],
+      {},
+      { a: undefined },
+      { a: null },
+      { a: Number.NaN },
+      { b: undefined },
+      { a: 1, b: 2 },
+      { b: 2, a: 1 },
+      { a: 1, b: 2, c: undefined },
+      { a: 1, c: 2 },
+      { toString: undefined },
+      { constructor: "own" },
+      JSON.parse('{"__proto__":{"a":1}}'),
+      JSON.parse('{"__proto__":{"a":2}}'),
+      new Date(0),
+      { toJSON: () => "custom" },
+      "custom",
+      [{ toJSON: () => "custom" }],
+      ["custom"],
+    ];
+
+    for (const left of values) {
+      for (const right of values) {
+        expect(equals(left, right)).toBe(
+          stableEditorJsonFingerprint(left) === stableEditorJsonFingerprint(right),
+        );
+      }
+    }
+  });
 });

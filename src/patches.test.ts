@@ -124,4 +124,47 @@ describe("editor patches", () => {
     expect(isPlainEditorRecord(null)).toBe(false);
     expect(isPlainEditorRecord("Draft")).toBe(false);
   });
+
+  test("adds array items by inserting them, so removals and insertions invert", () => {
+    const items = { items: ["a", "b", "c"] };
+    const patch = [
+      { oldValue: "a", op: "remove" as const, path: ["items", 0] },
+      { op: "add" as const, path: ["items", 1], value: "x" },
+    ];
+
+    const next = applyEditorPatch(items, patch);
+    expect(next).toEqual({ items: ["b", "x", "c"] });
+    expect(applyEditorPatch(next, invertEditorPatch(patch))).toEqual(items);
+  });
+
+  test("never changes the input or values held by the patch", () => {
+    const added = { tags: ["new"] };
+    const document = { nodes: [{ id: "a" }], untouched: { deep: true } };
+    const patch = [
+      { op: "add" as const, path: ["nodes", 1], value: added },
+      { op: "add" as const, path: ["nodes", 1, "tags", 1], value: "edited" },
+      { op: "replace" as const, path: ["nodes", 1, "tags", 0], value: "first" },
+      { op: "remove" as const, path: ["nodes", 0, "missing"] },
+      { op: "remove" as const, path: ["nodes", 0, "id"] },
+    ];
+
+    const next = applyEditorPatch(document, patch) as typeof document;
+    expect(next).toEqual({
+      nodes: [{}, { tags: ["first", "edited"] }],
+      untouched: { deep: true },
+    });
+    expect(next.untouched).toBe(document.untouched);
+    expect(document).toEqual({ nodes: [{ id: "a" }], untouched: { deep: true } });
+    expect(added).toEqual({ tags: ["new"] });
+  });
+
+  test("sets __proto__ as an own property across several operations", () => {
+    const next = applyEditorPatch({}, [
+      { op: "add", path: ["title"], value: "Draft" },
+      { op: "add", path: ["__proto__"], value: { polluted: true } },
+    ]) as Record<string, unknown>;
+
+    expect(Object.getPrototypeOf(next)).toBe(Object.prototype);
+    expect(Object.hasOwn(next, "__proto__")).toBe(true);
+  });
 });
