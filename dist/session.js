@@ -2,7 +2,7 @@ import {
   EditorPersistenceConflictError,
   createEditorPersistenceState,
   createEditorRuntimeConflictPersistenceController
-} from "./chunk-ZSJPEIYS.js";
+} from "./chunk-GXUUN2NZ.js";
 import {
   commitEditorRuntime
 } from "./chunk-PDFCKNYQ.js";
@@ -268,6 +268,11 @@ function createEditorSession(options) {
     await store.write("quarantine", payload);
     return { error: toEditorSessionError(error), kind: "corrupt", payload };
   };
+  let journaledDocument = null;
+  const removeJournal = () => {
+    journaledDocument = null;
+    return store.remove("journal");
+  };
   const storage = {
     async load() {
       const record = await store.read("document");
@@ -314,7 +319,9 @@ function createEditorSession(options) {
       }
       await maintain(async () => {
         await store.write("snapshot", payload);
-        await store.remove("journal");
+        if (state.runtime.document === value.document && state.recovery?.kind !== "unsaved") {
+          await removeJournal();
+        }
       });
       return { document: value.document, revisionToken: revision };
     }
@@ -334,11 +341,17 @@ function createEditorSession(options) {
   });
   const changed = () => {
     controller.notifyRuntimeChanged();
-    const { runtime } = state;
-    if (options.journal && state.recovery === null && runtime.status === "dirty") {
-      void maintain(
-        () => store.write("journal", encodeEditorSessionPayload(codec, runtime.document))
-      );
+    const { document, status } = state.runtime;
+    if (options.journal && state.recovery === null && status === "dirty" && document !== journaledDocument) {
+      journaledDocument = document;
+      void maintain(async () => {
+        try {
+          await store.write("journal", encodeEditorSessionPayload(codec, document));
+        } catch (error) {
+          journaledDocument = null;
+          throw error;
+        }
+      });
     }
   };
   return {
@@ -375,7 +388,7 @@ function createEditorSession(options) {
         reportRecovery("discarded", state.recovery);
       }
       await maintain(async () => {
-        await store.remove("journal");
+        await removeJournal();
         await store.remove("quarantine");
       });
       setState({ recovery: null });

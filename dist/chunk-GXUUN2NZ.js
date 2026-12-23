@@ -371,6 +371,7 @@ function createEditorPersistenceControllerState() {
     autosaveTimer: null,
     disposed: false,
     failedSaveRevision: null,
+    loadsInFlight: 0,
     pendingSaveAfterInFlight: false,
     resolveRetryDelay: null,
     retryTimer: null,
@@ -610,7 +611,10 @@ function createEditorRuntimePersistenceControllerCore(initialOptions, adapter) {
       }
       options.setPersistence((previous) => adapter.prepareLoad(previous));
       const onEvent = observePersistenceTelemetry(options.telemetry, options.onEvent, "manual");
-      const result = await adapter.load(options.getRuntime(), { ...options, onEvent });
+      state.loadsInFlight += 1;
+      const result = await adapter.load(options.getRuntime(), { ...options, onEvent }).finally(() => {
+        state.loadsInFlight -= 1;
+      });
       if (isEditorPersistenceControllerDisposed(state)) {
         return;
       }
@@ -681,7 +685,7 @@ function createEditorRuntimePersistenceControllerCore(initialOptions, adapter) {
     const snapshot = options.getRuntime();
     const canSave = options.canSave ?? (() => true);
     consumeSkippedLatestSaveRevision(state, snapshot.revision);
-    if (state.saveInFlightRevision !== null) {
+    if (state.saveInFlightRevision !== null || state.loadsInFlight > 0) {
       onEvent?.({
         reason: "in-flight",
         revision: snapshot.revision,
@@ -721,9 +725,11 @@ function createEditorRuntimePersistenceControllerCore(initialOptions, adapter) {
     if (isEditorPersistenceControllerDisposed(state)) {
       return result.saved;
     }
-    options.setRuntime(
-      (current) => current.revision === result.revision ? result.runtime : current
-    );
+    if (result.saved) {
+      options.setRuntime(
+        (current) => current.revision === result.revision ? markEditorRuntimeSaved(current) : current
+      );
+    }
     options.setPersistence(result.persistence);
     const autosave = normalizeEditorAutosaveOptions(options.autosave);
     if (shouldRunPendingLatestSave(state, autosave)) {

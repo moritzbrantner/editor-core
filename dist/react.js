@@ -9,7 +9,7 @@ import {
   createEditorPersistenceState,
   createEditorRuntimeConflictPersistenceController,
   createEditorRuntimePersistenceController
-} from "./chunk-ZSJPEIYS.js";
+} from "./chunk-GXUUN2NZ.js";
 import {
   commitEditorRuntime,
   createEditorRuntime,
@@ -35,6 +35,7 @@ function useControllableEditorState({
   onChange
 }) {
   const [internalValue, setInternalValue] = React.useState(defaultValue);
+  const [, resync] = React.useReducer((count) => count + 1, 0);
   const controlled = value !== void 0;
   const currentValue = controlled ? value : internalValue;
   const currentValueRef = React.useRef(currentValue);
@@ -45,7 +46,10 @@ function useControllableEditorState({
     (nextValue) => {
       const previousValue = currentValueRef.current;
       const resolved = typeof nextValue === "function" ? nextValue(previousValue) : nextValue;
-      if (!controlled) {
+      currentValueRef.current = resolved;
+      if (controlled) {
+        resync();
+      } else {
         setInternalValue(resolved);
       }
       onChangeRef.current?.(resolved);
@@ -120,21 +124,19 @@ function usePersistentEditorRuntimeCore(options, controllerKind) {
   onPersistenceErrorRef.current = options.onPersistenceError;
   onPersistenceEventRef.current = options.onPersistenceEvent;
   autosaveRef.current = options.autosave;
-  if (!controllerRef.current) {
-    controllerRef.current = createPersistentRuntimeController(
-      controllerKind,
-      runtimeRef,
-      persistenceRef,
-      storageRef,
-      canSaveRef,
-      onPersistenceErrorRef,
-      onPersistenceEventRef,
-      autosaveRef,
-      setRuntimeState,
-      setPersistence
-    );
-  }
-  controllerRef.current.updateOptions({
+  const ensureController = () => controllerRef.current ??= createPersistentRuntimeController(
+    controllerKind,
+    runtimeRef,
+    persistenceRef,
+    storageRef,
+    canSaveRef,
+    onPersistenceErrorRef,
+    onPersistenceEventRef,
+    autosaveRef,
+    setRuntimeState,
+    setPersistence
+  );
+  ensureController().updateOptions({
     autosave: options.autosave,
     canSave: options.canSave,
     onError: options.onPersistenceError,
@@ -142,6 +144,7 @@ function usePersistentEditorRuntimeCore(options, controllerKind) {
     storage: options.storage
   });
   React2.useEffect(() => {
+    ensureController();
     return () => {
       controllerRef.current?.dispose();
       controllerRef.current = null;
