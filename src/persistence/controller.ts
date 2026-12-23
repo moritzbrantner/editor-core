@@ -18,6 +18,7 @@ import {
   shouldStopEditorPersistenceAutosaveRetry,
   waitForEditorPersistenceRetryDelay,
 } from "./controller-state.js";
+import { markEditorRuntimeSaved } from "../runtime.js";
 import type {
   EditorPersistenceScheduler,
   EditorRuntimeConflictPersistenceControllerOptions,
@@ -66,7 +67,12 @@ function createEditorRuntimePersistenceControllerCore<TDocument, TSelection>(
 
       options.setPersistence((previous) => adapter.prepareLoad(previous));
       const onEvent = observePersistenceTelemetry(options.telemetry, options.onEvent, "manual");
-      const result = await adapter.load(options.getRuntime(), { ...options, onEvent });
+      state.loadsInFlight += 1;
+      const result = await adapter
+        .load(options.getRuntime(), { ...options, onEvent })
+        .finally(() => {
+          state.loadsInFlight -= 1;
+        });
       if (isEditorPersistenceControllerDisposed(state)) {
         return;
       }
@@ -148,7 +154,8 @@ function createEditorRuntimePersistenceControllerCore<TDocument, TSelection>(
     const canSave = options.canSave ?? (() => true);
     consumeSkippedLatestSaveRevision(state, snapshot.revision);
 
-    if (state.saveInFlightRevision !== null) {
+    // A load replaces the runtime, so saving before it settles would overwrite the stored document.
+    if (state.saveInFlightRevision !== null || state.loadsInFlight > 0) {
       onEvent?.({
         reason: "in-flight",
         revision: snapshot.revision,
@@ -193,9 +200,12 @@ function createEditorRuntimePersistenceControllerCore<TDocument, TSelection>(
       return result.saved;
     }
 
-    options.setRuntime((current) =>
-      current.revision === result.revision ? result.runtime : current,
-    );
+    if (result.saved) {
+      // The selection may have changed during the save without a new revision, so keep `current`.
+      options.setRuntime((current) =>
+        current.revision === result.revision ? markEditorRuntimeSaved(current) : current,
+      );
+    }
     options.setPersistence(result.persistence);
 
     const autosave = normalizeEditorAutosaveOptions(options.autosave);

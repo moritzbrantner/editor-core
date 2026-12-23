@@ -27,6 +27,7 @@ export function useControllableEditorState<T>({
   onChange,
 }: ControllableEditorStateOptions<T>): [T, (value: T | ((previous: T) => T)) => void] {
   const [internalValue, setInternalValue] = React.useState(defaultValue);
+  const [, resync] = React.useReducer((count: number) => count + 1, 0);
   const controlled = value !== undefined;
   const currentValue = controlled ? value : internalValue;
   const currentValueRef = React.useRef(currentValue);
@@ -42,7 +43,12 @@ export function useControllableEditorState<T>({
           ? (nextValue as (previous: T) => T)(previousValue)
           : nextValue;
 
-      if (!controlled) {
+      // Later updates in the same event must build on this one. When controlled, the re-render
+      // restores the ref to the parent's value if the parent ignored the change.
+      currentValueRef.current = resolved;
+      if (controlled) {
+        resync();
+      } else {
         setInternalValue(resolved);
       }
       onChangeRef.current?.(resolved);

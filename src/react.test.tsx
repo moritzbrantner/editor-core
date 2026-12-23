@@ -54,6 +54,17 @@ describe("persistent editor runtime hook", () => {
     fixture.unmount();
   });
 
+  test("loads on mount in StrictMode", async () => {
+    const storage = createMemoryStorage<Document>({ title: "Stored" });
+    const fixture = renderPersistentRuntime({ storage, strict: true });
+
+    await flushEffects();
+
+    expect(fixture.result.state.document).toEqual({ title: "Stored" });
+    expect(fixture.result.persistence.status).toBe("loaded");
+    fixture.unmount();
+  });
+
   test("does not load on mount when loadOnMount is false", async () => {
     const storage = createMemoryStorage<Document>({ title: "Stored" });
     const fixture = renderPersistentRuntime({ loadOnMount: false, storage });
@@ -706,6 +717,35 @@ describe("editor react hooks", () => {
     expect(controlled.result[0]).toBe("next-external");
     controlled.unmount();
   });
+
+  test("useEditorRuntime applies every transition of one event", () => {
+    const fixture = renderHook(() => useEditorRuntime<Document, string>({ initialDocument }));
+
+    act(() => {
+      fixture.result.commit(({ document }) => ({ title: `${document.title} one` }));
+      fixture.result.commit(({ document }) => ({ title: `${document.title} two` }));
+      fixture.result.setSelection("title");
+    });
+
+    expect(fixture.result.state.document).toEqual({ title: "Initial one two" });
+    expect(fixture.result.state.selection).toBe("title");
+    fixture.unmount();
+  });
+
+  test("useControllableEditorState drops updates its controlling parent ignored", () => {
+    const onChange = vi.fn();
+    const controlled = renderControlledEditorState("external", onChange);
+    const append = (suffix: string) => controlled.result[1]((previous) => `${previous}${suffix}`);
+
+    act(() => {
+      append("-a");
+      append("-b");
+    });
+    expect(onChange).toHaveBeenLastCalledWith("external-a-b");
+    act(() => append("-c"));
+    expect(onChange).toHaveBeenLastCalledWith("external-c");
+    controlled.unmount();
+  });
 });
 
 function renderPersistentRuntime(options: {
@@ -719,6 +759,7 @@ function renderPersistentRuntime(options: {
   ) => void;
   onPersistenceEvent?: (event: unknown) => void;
   storage: MemoryStorage<Document>;
+  strict?: boolean;
 }): {
   get result(): PersistentRuntimeResult;
   unmount: () => void;
@@ -745,7 +786,15 @@ function renderPersistentRuntime(options: {
   }
 
   act(() => {
-    root.render(<Fixture />);
+    root.render(
+      options.strict ? (
+        <React.StrictMode>
+          <Fixture />
+        </React.StrictMode>
+      ) : (
+        <Fixture />
+      ),
+    );
   });
 
   return {

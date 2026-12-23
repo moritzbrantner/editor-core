@@ -22,6 +22,7 @@ export type EditorPersistenceControllerState = {
   autosaveTimer: EditorPersistenceTimer | null;
   disposed: boolean;
   failedSaveRevision: number | null;
+  loadsInFlight: number;
   pendingSaveAfterInFlight: boolean;
   resolveRetryDelay: (() => void) | null;
   retryTimer: EditorPersistenceTimer | null;
@@ -35,6 +36,7 @@ export function createEditorPersistenceControllerState(): EditorPersistenceContr
     autosaveTimer: null,
     disposed: false,
     failedSaveRevision: null,
+    loadsInFlight: 0,
     pendingSaveAfterInFlight: false,
     resolveRetryDelay: null,
     retryTimer: null,
