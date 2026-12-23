@@ -43,8 +43,8 @@ export function usePersistentEditorRuntimeCore<TDocument, TSelection, TStorage>(
   onPersistenceEventRef.current = options.onPersistenceEvent;
   autosaveRef.current = options.autosave;
 
-  if (!controllerRef.current) {
-    controllerRef.current = createPersistentRuntimeController(
+  const ensureController = () =>
+    (controllerRef.current ??= createPersistentRuntimeController(
       controllerKind,
       runtimeRef,
       persistenceRef,
@@ -55,10 +55,9 @@ export function usePersistentEditorRuntimeCore<TDocument, TSelection, TStorage>(
       autosaveRef,
       setRuntimeState,
       setPersistence,
-    );
-  }
+    ));
 
-  controllerRef.current.updateOptions({
+  ensureController().updateOptions({
     autosave: options.autosave,
     canSave: options.canSave,
     onError: options.onPersistenceError,
@@ -67,6 +66,8 @@ export function usePersistentEditorRuntimeCore<TDocument, TSelection, TStorage>(
   });
 
   React.useEffect(() => {
+    // React may run cleanup and effects again without a render in between (StrictMode, Activity).
+    ensureController();
     return () => {
       controllerRef.current?.dispose();
       controllerRef.current = null;
