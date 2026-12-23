@@ -1,7 +1,7 @@
 import {
   createStableEditorJsonEquals,
   stableEditorJsonStringify
-} from "./chunk-JQNLVQN3.js";
+} from "./chunk-BKS7MGEC.js";
 
 // src/conformance/behavior.ts
 function checkReadOnlyConformance(suite, adapter, equals, issues) {

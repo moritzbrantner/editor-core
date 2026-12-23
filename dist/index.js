@@ -30,7 +30,7 @@ import {
   assertEditorOperationLogAdapter,
   checkEditorDocumentAdapter,
   checkEditorOperationLogAdapter
-} from "./chunk-62O3DBYB.js";
+} from "./chunk-DNGJZMYU.js";
 import {
   collapseEditorTreeNode,
   createEditorTreeState,
@@ -55,7 +55,7 @@ import {
   createEditorInteractionSession,
   isEditorInteractionActive,
   updateEditorInteractionPreview
-} from "./chunk-H6TCNTYN.js";
+} from "./chunk-K4KVOHS6.js";
 import {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -69,7 +69,7 @@ import {
   replaceEditorOperationRuntimeCoreState,
   serializeEditorOperationLog,
   undoEditorOperationRuntime
-} from "./chunk-LN23AAA2.js";
+} from "./chunk-XLUZVQ7O.js";
 import {
   EditorJsonParseError,
   EditorMigrationError,
@@ -86,13 +86,13 @@ import {
   requireEditorStringArray,
   serializeEditorDocument,
   throwEditorParseIssue
-} from "./chunk-LMTGSFVQ.js";
+} from "./chunk-N3V74WF3.js";
 import {
   applyEditorPatch,
   diffEditorJson,
   invertEditorPatch,
   isEditorPatchEmpty
-} from "./chunk-ERSLTZEF.js";
+} from "./chunk-AFB5ZM5H.js";
 import {
   EditorPersistenceConflictError,
   clearEditorPersistenceConflict,
@@ -172,7 +172,7 @@ import {
   sortEditorJsonValue,
   stableEditorJsonFingerprint,
   stableEditorJsonStringify
-} from "./chunk-JQNLVQN3.js";
+} from "./chunk-BKS7MGEC.js";
 import {
   createEditorConstraintIssue,
   validateEditorEntityIssues

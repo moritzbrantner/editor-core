@@ -1,6 +1,6 @@
 import {
   isEditorRecord
-} from "./chunk-JQNLVQN3.js";
+} from "./chunk-BKS7MGEC.js";
 
 // src/patches/records.ts
 function isPlainEditorRecord(value) {
@@ -9,43 +9,51 @@ function isPlainEditorRecord(value) {
 
 // src/patches/apply.ts
 function applyEditorPatch(value, patch, options = {}) {
+  const owned = /* @__PURE__ */ new Set();
   return patch.reduce(
-    (current, operation) => applyEditorPatchOperation(current, operation, options),
+    (current, operation) => applyEditorPatchOperation(current, operation, options, owned),
     value
   );
 }
-function applyEditorPatchOperation(value, operation, options) {
+function applyEditorPatchOperation(value, operation, options, owned) {
   if (operation.path.length === 0) {
     if (operation.op === "remove") {
       return void 0;
     }
     return operation.value;
   }
-  const result = applyEditorPatchAtPath(value, operation, 0, options.strict === true);
+  const result = applyEditorPatchAtPath(value, operation, 0, options.strict === true, owned);
   return result.applied ? result.value : value;
 }
-function applyEditorPatchAtPath(current, operation, depth, strict) {
+function applyEditorPatchAtPath(current, operation, depth, strict, owned) {
   const segment = operation.path[depth];
   const leaf = depth === operation.path.length - 1;
   if (leaf) {
-    return applyEditorPatchLeaf(current, segment, operation, strict);
+    return applyEditorPatchLeaf(current, segment, operation, strict, owned);
   }
   const child = getEditorPatchChild(current, segment);
   if (!child.exists) {
     assertEditorPatchPath(strict, operation.path);
     return { applied: false, value: current };
   }
-  const nextChild = applyEditorPatchAtPath(child.value, operation, depth + 1, strict);
+  const nextChild = applyEditorPatchAtPath(child.value, operation, depth + 1, strict, owned);
   if (!nextChild.applied) {
     return { applied: false, value: current };
   }
-  return setEditorPatchChild(current, segment, nextChild.value, strict);
+  return setEditorPatchChild(current, segment, nextChild.value, strict, owned);
 }
-function applyEditorPatchLeaf(current, segment, operation, strict) {
+function applyEditorPatchLeaf(current, segment, operation, strict, owned) {
   if (operation.op === "add" || operation.op === "replace") {
-    return setEditorPatchChild(current, segment, operation.value, strict);
+    return setEditorPatchChild(
+      current,
+      segment,
+      operation.value,
+      strict,
+      owned,
+      operation.op === "add"
+    );
   }
-  return removeEditorPatchChild(current, segment, strict);
+  return removeEditorPatchChild(current, segment, strict, owned);
 }
 function getEditorPatchChild(current, segment) {
   if (Array.isArray(current) && typeof segment === "number" && segment >= 0 && segment < current.length) {
@@ -56,42 +64,66 @@ function getEditorPatchChild(current, segment) {
   }
   return { exists: false, value: void 0 };
 }
-function setEditorPatchChild(current, segment, value, strict) {
+function setEditorPatchChild(current, segment, value, strict, owned, insert = false) {
   if (Array.isArray(current) && typeof segment === "number") {
     if (segment < 0 || segment > current.length) {
       assertEditorPatchPath(strict, [segment]);
       return { applied: false, value: current };
     }
-    const next = [...current];
-    next[segment] = value;
+    const next = ownEditorPatchArray(current, owned);
+    if (insert) {
+      next.splice(segment, 0, value);
+    } else {
+      next[segment] = value;
+    }
     return { applied: true, value: next };
   }
   if (isPlainEditorRecord(current) && typeof segment === "string") {
-    return {
-      applied: true,
-      value: {
-        ...current,
-        [segment]: value
-      }
-    };
+    const next = ownEditorPatchRecord(current, owned);
+    if (segment in Object.prototype) {
+      Object.defineProperty(next, segment, {
+        configurable: true,
+        enumerable: true,
+        value,
+        writable: true
+      });
+    } else {
+      next[segment] = value;
+    }
+    return { applied: true, value: next };
   }
   assertEditorPatchPath(strict, [segment]);
   return { applied: false, value: current };
 }
-function removeEditorPatchChild(current, segment, strict) {
+function removeEditorPatchChild(current, segment, strict, owned) {
   if (Array.isArray(current) && typeof segment === "number" && segment >= 0 && segment < current.length) {
-    return {
-      applied: true,
-      value: current.filter((_, index) => index !== segment)
-    };
+    const next = ownEditorPatchArray(current, owned);
+    next.splice(segment, 1);
+    return { applied: true, value: next };
   }
   if (isPlainEditorRecord(current) && typeof segment === "string" && Object.hasOwn(current, segment)) {
-    const { [segment]: _removed, ...rest } = current;
-    void _removed;
-    return { applied: true, value: rest };
+    const next = ownEditorPatchRecord(current, owned);
+    delete next[segment];
+    return { applied: true, value: next };
   }
   assertEditorPatchPath(strict, [segment]);
   return { applied: false, value: current };
+}
+function ownEditorPatchArray(current, owned) {
+  if (owned.has(current)) {
+    return current;
+  }
+  const copy = [...current];
+  owned.add(copy);
+  return copy;
+}
+function ownEditorPatchRecord(current, owned) {
+  if (owned.has(current)) {
+    return current;
+  }
+  const copy = { ...current };
+  owned.add(copy);
+  return copy;
 }
 function assertEditorPatchPath(strict, path) {
   if (strict) {

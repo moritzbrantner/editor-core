@@ -4,7 +4,7 @@ import {
   sortEditorJsonValue,
   stableEditorJsonFingerprint,
   stableEditorJsonStringify
-} from "./chunk-JQNLVQN3.js";
+} from "./chunk-BKS7MGEC.js";
 export {
   createStableEditorJsonEquals,
   isEditorRecord,

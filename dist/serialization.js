@@ -14,8 +14,8 @@ import {
   requireEditorStringArray,
   serializeEditorDocument,
   throwEditorParseIssue
-} from "./chunk-LMTGSFVQ.js";
-import "./chunk-JQNLVQN3.js";
+} from "./chunk-N3V74WF3.js";
+import "./chunk-BKS7MGEC.js";
 export {
   EditorJsonParseError,
   EditorMigrationError,

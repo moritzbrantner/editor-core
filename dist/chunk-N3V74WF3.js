@@ -1,6 +1,6 @@
 import {
   isEditorRecord
-} from "./chunk-JQNLVQN3.js";
+} from "./chunk-BKS7MGEC.js";
 
 // src/serialization.ts
 var EditorJsonParseError = class extends Error {
