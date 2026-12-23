@@ -10,7 +10,7 @@ import {
   snapEditorValue,
   unionEditorBounds,
   zoomEditorViewportAtPoint
-} from "./chunk-IWRNOOR7.js";
+} from "./chunk-QH3R34OY.js";
 import {
   addEditorEntityToSelection,
   createEditorEntitySelection,
@@ -30,7 +30,7 @@ import {
   assertEditorOperationLogAdapter,
   checkEditorDocumentAdapter,
   checkEditorOperationLogAdapter
-} from "./chunk-HAHHYRVN.js";
+} from "./chunk-62O3DBYB.js";
 import {
   collapseEditorTreeNode,
   createEditorTreeState,
@@ -46,7 +46,7 @@ import {
 import {
   createEditorEntityIndexes,
   groupEditorValidationIssuesByEntityId
-} from "./chunk-6PBPCOU3.js";
+} from "./chunk-C62YN57U.js";
 import {
   beginEditorInteraction,
   cancelEditorInteraction,
@@ -55,7 +55,7 @@ import {
   createEditorInteractionSession,
   isEditorInteractionActive,
   updateEditorInteractionPreview
-} from "./chunk-OC4NYAUX.js";
+} from "./chunk-H6TCNTYN.js";
 import {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -69,7 +69,7 @@ import {
   replaceEditorOperationRuntimeCoreState,
   serializeEditorOperationLog,
   undoEditorOperationRuntime
-} from "./chunk-6KICRAJO.js";
+} from "./chunk-LN23AAA2.js";
 import {
   EditorJsonParseError,
   EditorMigrationError,
@@ -104,7 +104,7 @@ import {
   normalizeEditorAutosaveOptions,
   saveEditorRuntimeConflictPersistence,
   saveEditorRuntimePersistence
-} from "./chunk-GXUUN2NZ.js";
+} from "./chunk-AJ2R25AF.js";
 import {
   commitEditorRuntime,
   createEditorDocumentIoCommands,
@@ -120,13 +120,13 @@ import {
   setEditorRuntimeSelection,
   undoEditorRuntime,
   validateEditorRuntime
-} from "./chunk-PDFCKNYQ.js";
+} from "./chunk-FXCMGUQB.js";
 import {
   createEditorPluginRegistry,
   getEditorPluginDiagnostics,
   resolveEditorPluginCommands,
   resolveEditorPluginRuntimeOptions
-} from "./chunk-GTRPE57V.js";
+} from "./chunk-DTHSEAO6.js";
 import {
   createEditorAspect,
   getEditorResolvedAspect,
@@ -153,7 +153,7 @@ import {
   getEditorCommandDiagnostics,
   getRunnableEditorCommands,
   resolveEditorCommands
-} from "./chunk-H3OXPUIM.js";
+} from "./chunk-ZY4DYO6Z.js";
 import {
   countEditorTelemetryIssues,
   createEditorTelemetry,
@@ -198,7 +198,7 @@ import {
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory,
   undoEditorTransactionHistory
-} from "./chunk-P7ZJEH44.js";
+} from "./chunk-JKPQFWDB.js";
 import {
   formatEditorShortcutLabel,
   getEditorHotkeyConflicts,

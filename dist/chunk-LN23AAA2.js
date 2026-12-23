@@ -5,10 +5,10 @@ import {
 import {
   commitEditorRuntime,
   createEditorRuntime
-} from "./chunk-PDFCKNYQ.js";
+} from "./chunk-FXCMGUQB.js";
 import {
   createEditorCommands
-} from "./chunk-H3OXPUIM.js";
+} from "./chunk-ZY4DYO6Z.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";
@@ -20,7 +20,7 @@ import {
   pushEditorTransactionHistory,
   redoEditorTransactionHistory,
   undoEditorTransactionHistory
-} from "./chunk-P7ZJEH44.js";
+} from "./chunk-JKPQFWDB.js";
 
 // src/operations/runtime.ts
 var operationRuntimeOptionsByState = /* @__PURE__ */ new WeakMap();
@@ -83,7 +83,7 @@ function applyEditorOperation(state, operation, options = {}) {
     );
   }
   const before = state.runtime.document;
-  const selectionBefore = operation.selectionBefore ?? state.runtime.selection;
+  const selectionBefore = operation.selectionBefore === void 0 ? state.runtime.selection : operation.selectionBefore;
   const after = operation.apply(before);
   const commitOptions = {
     origin: operation.origin

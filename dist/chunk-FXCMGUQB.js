@@ -3,7 +3,7 @@ import {
 } from "./chunk-AP3M3U3K.js";
 import {
   createEditorCommands
-} from "./chunk-H3OXPUIM.js";
+} from "./chunk-ZY4DYO6Z.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";
@@ -13,7 +13,7 @@ import {
   redoEditorSnapshotHistory,
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory
-} from "./chunk-P7ZJEH44.js";
+} from "./chunk-JKPQFWDB.js";
 
 // src/runtime/validation.ts
 function validateRuntimeDocument(document, options, revision) {

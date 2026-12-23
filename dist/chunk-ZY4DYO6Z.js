@@ -5,7 +5,7 @@ import {
   redoEditorSnapshotHistory,
   resetEditorSnapshotHistory,
   undoEditorSnapshotHistory
-} from "./chunk-P7ZJEH44.js";
+} from "./chunk-JKPQFWDB.js";
 import {
   getEditorHotkeyConflicts,
   isEditorEditableTarget,

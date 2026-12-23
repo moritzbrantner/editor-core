@@ -1,7 +1,7 @@
 import {
   createEditorCommandRuntime,
   resolveEditorCommands
-} from "./chunk-H3OXPUIM.js";
+} from "./chunk-ZY4DYO6Z.js";
 import {
   getEditorTelemetryErrorName
 } from "./chunk-YM33N5R2.js";
@@ -95,12 +95,8 @@ function resolveEditorPluginCommands(registry, context) {
 }
 function composeEditorPluginValidators(baseValidator, validators) {
   return (document) => {
-    const issues = [];
-    issues.push(...baseValidator?.(document) ?? []);
-    for (const validator of validators) {
-      issues.push(...validator(document));
-    }
-    return issues;
+    const issues = [...baseValidator?.(document) ?? []];
+    return issues.concat(validators.flatMap((validator) => validator(document)));
   };
 }
 function findEditorPluginIdForAspect(plugins, aspectId) {

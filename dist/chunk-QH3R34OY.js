@@ -55,10 +55,16 @@ function unionEditorBounds(bounds) {
   if (bounds.length === 0) {
     return null;
   }
-  const minX = Math.min(...bounds.map((bound) => bound.x));
-  const minY = Math.min(...bounds.map((bound) => bound.y));
-  const maxX = Math.max(...bounds.map((bound) => bound.x + bound.width));
-  const maxY = Math.max(...bounds.map((bound) => bound.y + bound.height));
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const bound of bounds) {
+    minX = Math.min(minX, bound.x);
+    minY = Math.min(minY, bound.y);
+    maxX = Math.max(maxX, bound.x + bound.width);
+    maxY = Math.max(maxY, bound.y + bound.height);
+  }
   return {
     height: maxY - minY,
     width: maxX - minX,
