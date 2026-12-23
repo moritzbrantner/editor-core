@@ -59,4 +59,14 @@ describe("editor viewport", () => {
       { x: 10, y: 20 },
     );
   });
+
+  test("unions bounds of very large selections", () => {
+    const bounds = Array.from({ length: 200_000 }, (_, x) => ({ height: 1, width: 1, x, y: -x }));
+    expect(unionEditorBounds(bounds)).toEqual({
+      height: 200_000,
+      width: 200_000,
+      x: 0,
+      y: -199_999,
+    });
+  });
 });

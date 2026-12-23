@@ -338,7 +338,9 @@ export function undoEditorTransactionHistory<TDocument, TSelection = unknown>(
       undoStack: history.undoStack.slice(0, -1),
       redoStack: [...history.redoStack, transaction],
     },
-    selection: transaction.selectionBefore ?? fallbackSelection,
+    // `null` is a recorded empty selection, so only a missing one falls back.
+    selection:
+      transaction.selectionBefore === undefined ? fallbackSelection : transaction.selectionBefore,
     transaction,
   };
 }
@@ -358,7 +360,8 @@ export function redoEditorTransactionHistory<TDocument, TSelection = unknown>(
       undoStack: [...history.undoStack, transaction],
       redoStack: history.redoStack.slice(0, -1),
     },
-    selection: transaction.selectionAfter ?? fallbackSelection,
+    selection:
+      transaction.selectionAfter === undefined ? fallbackSelection : transaction.selectionAfter,
     transaction,
   };
 }

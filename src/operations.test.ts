@@ -250,6 +250,22 @@ describe("editor operations", () => {
       EditorMigrationError,
     );
   });
+
+  test("undo clears a selection of the item the operation created", () => {
+    let runtime = createEditorOperationRuntime<Document, string>({
+      initialDocument: { items: {} },
+    });
+    runtime = applyEditorOperation(runtime, {
+      apply: () => ({ items: { a: { x: 0, y: 0 } } }),
+      id: "add-item",
+      selectionAfter: "a",
+    });
+
+    runtime = undoEditorOperationRuntime(runtime);
+    expect(runtime.runtime.document.items).toEqual({});
+    expect(runtime.runtime.selection).toBeNull();
+    expect(redoEditorOperationRuntime(runtime).runtime.selection).toBe("a");
+  });
 });
 
 function moveItem(x: number) {

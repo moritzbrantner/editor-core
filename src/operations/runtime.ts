@@ -115,7 +115,9 @@ export function applyEditorOperation<TDocument, TSelection = unknown>(
 
   const before = state.runtime.document;
   const selectionBefore =
-    operation.selectionBefore ?? (state.runtime.selection as TSelection | undefined);
+    operation.selectionBefore === undefined
+      ? (state.runtime.selection as TSelection | undefined)
+      : operation.selectionBefore;
   const after = operation.apply(before);
   const commitOptions: CommitEditorRuntimeOptions<TSelection> = {
     origin: operation.origin,

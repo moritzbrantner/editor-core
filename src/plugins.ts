@@ -171,12 +171,8 @@ function composeEditorPluginValidators<TDocument>(
   validators: readonly EditorRuntimeValidator<TDocument>[],
 ): EditorRuntimeValidator<TDocument> {
   return (document) => {
-    const issues: EditorRuntimeValidationIssue[] = [];
-    issues.push(...(baseValidator?.(document) ?? []));
-    for (const validator of validators) {
-      issues.push(...validator(document));
-    }
-    return issues;
+    const issues: EditorRuntimeValidationIssue[] = [...(baseValidator?.(document) ?? [])];
+    return issues.concat(validators.flatMap((validator) => validator(document)));
   };
 }
 

@@ -57,6 +57,11 @@ export function groupEditorValidationIssuesByEntityId(
   return issuesByEntityId;
 }
 
+const editorEntityOrderCollator = new Intl.Collator(undefined, {
+  numeric: true,
+  sensitivity: "base",
+});
+
 function compareEditorEntityOrder(
   left: EditorEntityBase | undefined,
   right: EditorEntityBase | undefined,
@@ -67,10 +72,11 @@ function compareEditorEntityOrder(
 
   const leftOrder = left.order ?? left.id;
   const rightOrder = right.order ?? right.id;
-  return String(leftOrder).localeCompare(String(rightOrder), undefined, {
-    numeric: true,
-    sensitivity: "base",
-  });
+  if (Number.isFinite(leftOrder) && Number.isFinite(rightOrder)) {
+    // Numeric collation compares digit runs, which misplaces fractions and negative numbers.
+    return Number(leftOrder) - Number(rightOrder);
+  }
+  return editorEntityOrderCollator.compare(String(leftOrder), String(rightOrder));
 }
 
 function pushMapArray<TKey, TValue>(map: Map<TKey, TValue[]>, key: TKey, value: TValue): void {
