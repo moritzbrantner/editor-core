@@ -6,13 +6,17 @@ import type {
   EditorPatchPath,
 } from "./types.js";
 
+type OwnedContainers = Set<unknown>;
+
 export function applyEditorPatch(
   value: unknown,
   patch: EditorPatch,
   options: ApplyEditorPatchOptions = {},
 ): unknown {
+  // Containers this call created. They are changed in place, so a patch copies each one only once.
+  const owned: OwnedContainers = new Set();
   return patch.reduce(
-    (current, operation) => applyEditorPatchOperation(current, operation, options),
+    (current, operation) => applyEditorPatchOperation(current, operation, options, owned),
     value,
   );
 }
@@ -21,6 +25,7 @@ function applyEditorPatchOperation(
   value: unknown,
   operation: EditorPatchOperation,
   options: ApplyEditorPatchOptions,
+  owned: OwnedContainers,
 ): unknown {
   if (operation.path.length === 0) {
     if (operation.op === "remove") {
@@ -29,7 +34,7 @@ function applyEditorPatchOperation(
     return operation.value;
   }
 
-  const result = applyEditorPatchAtPath(value, operation, 0, options.strict === true);
+  const result = applyEditorPatchAtPath(value, operation, 0, options.strict === true, owned);
   return result.applied ? result.value : value;
 }
 
@@ -38,12 +43,13 @@ function applyEditorPatchAtPath(
   operation: EditorPatchOperation,
   depth: number,
   strict: boolean,
+  owned: OwnedContainers,
 ): { applied: boolean; value: unknown } {
   const segment = operation.path[depth];
   const leaf = depth === operation.path.length - 1;
 
   if (leaf) {
-    return applyEditorPatchLeaf(current, segment, operation, strict);
+    return applyEditorPatchLeaf(current, segment, operation, strict, owned);
   }
 
   const child = getEditorPatchChild(current, segment);
@@ -52,12 +58,12 @@ function applyEditorPatchAtPath(
     return { applied: false, value: current };
   }
 
-  const nextChild = applyEditorPatchAtPath(child.value, operation, depth + 1, strict);
+  const nextChild = applyEditorPatchAtPath(child.value, operation, depth + 1, strict, owned);
   if (!nextChild.applied) {
     return { applied: false, value: current };
   }
 
-  return setEditorPatchChild(current, segment, nextChild.value, strict);
+  return setEditorPatchChild(current, segment, nextChild.value, strict, owned);
 }
 
 function applyEditorPatchLeaf(
@@ -65,12 +71,20 @@ function applyEditorPatchLeaf(
   segment: string | number,
   operation: EditorPatchOperation,
   strict: boolean,
+  owned: OwnedContainers,
 ): { applied: boolean; value: unknown } {
   if (operation.op === "add" || operation.op === "replace") {
-    return setEditorPatchChild(current, segment, operation.value, strict);
+    return setEditorPatchChild(
+      current,
+      segment,
+      operation.value,
+      strict,
+      owned,
+      operation.op === "add",
+    );
   }
 
-  return removeEditorPatchChild(current, segment, strict);
+  return removeEditorPatchChild(current, segment, strict, owned);
 }
 
 function getEditorPatchChild(
@@ -102,6 +116,8 @@ function setEditorPatchChild(
   segment: string | number,
   value: unknown,
   strict: boolean,
+  owned: OwnedContainers,
+  insert = false,
 ): { applied: boolean; value: unknown } {
   if (Array.isArray(current) && typeof segment === "number") {
     if (segment < 0 || segment > current.length) {
@@ -109,19 +125,28 @@ function setEditorPatchChild(
       return { applied: false, value: current };
     }
 
-    const next = [...current];
-    next[segment] = value;
+    const next = ownEditorPatchArray(current, owned);
+    if (insert) {
+      next.splice(segment, 0, value);
+    } else {
+      next[segment] = value;
+    }
     return { applied: true, value: next };
   }
 
   if (isPlainEditorRecord(current) && typeof segment === "string") {
-    return {
-      applied: true,
-      value: {
-        ...current,
-        [segment]: value,
-      },
-    };
+    const next = ownEditorPatchRecord(current, owned);
+    if (segment in Object.prototype) {
+      Object.defineProperty(next, segment, {
+        configurable: true,
+        enumerable: true,
+        value,
+        writable: true,
+      });
+    } else {
+      next[segment] = value;
+    }
+    return { applied: true, value: next };
   }
 
   assertEditorPatchPath(strict, [segment]);
@@ -132,6 +157,7 @@ function removeEditorPatchChild(
   current: unknown,
   segment: string | number,
   strict: boolean,
+  owned: OwnedContainers,
 ): { applied: boolean; value: unknown } {
   if (
     Array.isArray(current) &&
@@ -139,10 +165,9 @@ function removeEditorPatchChild(
     segment >= 0 &&
     segment < current.length
   ) {
-    return {
-      applied: true,
-      value: current.filter((_, index) => index !== segment),
-    };
+    const next = ownEditorPatchArray(current, owned);
+    next.splice(segment, 1);
+    return { applied: true, value: next };
   }
 
   if (
@@ -150,13 +175,34 @@ function removeEditorPatchChild(
     typeof segment === "string" &&
     Object.hasOwn(current, segment)
   ) {
-    const { [segment]: _removed, ...rest } = current;
-    void _removed;
-    return { applied: true, value: rest };
+    const next = ownEditorPatchRecord(current, owned);
+    delete next[segment];
+    return { applied: true, value: next };
   }
 
   assertEditorPatchPath(strict, [segment]);
   return { applied: false, value: current };
+}
+
+function ownEditorPatchArray(current: unknown[], owned: OwnedContainers): unknown[] {
+  if (owned.has(current)) {
+    return current;
+  }
+  const copy = [...current];
+  owned.add(copy);
+  return copy;
+}
+
+function ownEditorPatchRecord(
+  current: Record<string, unknown>,
+  owned: OwnedContainers,
+): Record<string, unknown> {
+  if (owned.has(current)) {
+    return current;
+  }
+  const copy = { ...current };
+  owned.add(copy);
+  return copy;
 }
 
 function assertEditorPatchPath(strict: boolean, path: EditorPatchPath): void {
