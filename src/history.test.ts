@@ -405,6 +405,17 @@ describe("transaction history", () => {
       pushEditorTransactionHistory(history, { id: "tx", before: "a", after: "b" }, { limit: 0 }),
     ).toEqual(history);
   });
+
+  test("restores an empty (null) selection instead of the current one", () => {
+    const history = pushEditorTransactionHistory(
+      createEditorTransactionHistory<string, string | null>(),
+      { after: "b", before: "a", id: "tx", selectionAfter: null, selectionBefore: null },
+    );
+
+    const undone = undoEditorTransactionHistory(history, "current");
+    expect(undone.selection).toBeNull();
+    expect(redoEditorTransactionHistory(undone.history, "current").selection).toBeNull();
+  });
 });
 
 function deepEqual<T>(left: T, right: T) {

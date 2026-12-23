@@ -70,4 +70,16 @@ describe("editor indexes", () => {
     expect(grouped.get("node-a")?.map((issue) => issue.message)).toEqual(["Missing"]);
     expect(grouped.get("node-b")?.map((issue) => issue.message)).toEqual(["Invalid"]);
   });
+
+  test("orders fractional and negative numeric orders by value", () => {
+    const orders = [1.5, 1.25, -1, -2, 0, 1, 2];
+    const document = createEditorEntityDocument(
+      orders.map((order) => ({ id: `order ${order}`, order, parentId: null, type: "item" })),
+    );
+
+    const expected = [-2, -1, 0, 1, 1.25, 1.5, 2].map((order) => `order ${order}`);
+    const indexes = createEditorEntityIndexes(document);
+    expect(indexes.orderedRootIds).toEqual(expected);
+    expect(indexes.childrenByParentId.get(null)?.map((entity) => entity.id)).toEqual(expected);
+  });
 });

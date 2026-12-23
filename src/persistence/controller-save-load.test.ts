@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { commitEditorRuntime } from "../runtime.js";
+import { commitEditorRuntime, setEditorRuntimeSelection } from "../runtime.js";
 import { createEditorRuntimePersistenceController } from "./controller.js";
 import { createEditorPersistenceState } from "./state.js";
 import {
@@ -205,5 +205,62 @@ describe("editor runtime persistence controller save/load", () => {
 
     expect(runtime.status).toBe("clean");
     expect(persistence.status).toBe("saved");
+  });
+
+  test("controller keeps the selection made while a save is in flight", async () => {
+    let runtime = commitEditorRuntime(createRuntime(), { body: "Dirty", title: "Dirty" });
+    let persistence = createEditorPersistenceState();
+    const pendingSave = createDeferred<void>();
+    const storage = createTrackedMemoryStorage<TestDocument>(null);
+    storage.save.mockImplementationOnce(() => pendingSave.promise);
+    const controller = createEditorRuntimePersistenceController({
+      getPersistence: () => persistence,
+      getRuntime: () => runtime,
+      setPersistence: (updater) => {
+        persistence = resolveUpdater(persistence, updater);
+      },
+      setRuntime: (updater) => {
+        runtime = resolveUpdater(runtime, updater);
+      },
+      storage,
+    });
+
+    const savePromise = controller.save();
+    runtime = setEditorRuntimeSelection(runtime, "title");
+    pendingSave.resolve();
+    await savePromise;
+
+    expect(runtime.status).toBe("clean");
+    expect(runtime.selection).toBe("title");
+  });
+
+  test("controller does not save over the stored document while it is loading", async () => {
+    let runtime = createRuntime();
+    let persistence = createEditorPersistenceState();
+    const pendingLoad = createDeferred<TestDocument>();
+    const storage = createTrackedMemoryStorage<TestDocument>({ body: "Stored", title: "Stored" });
+    const controller = createEditorRuntimePersistenceController({
+      getPersistence: () => persistence,
+      getRuntime: () => runtime,
+      setPersistence: (updater) => {
+        persistence = resolveUpdater(persistence, updater);
+      },
+      setRuntime: (updater) => {
+        runtime = resolveUpdater(runtime, updater);
+      },
+      storage: { load: () => pendingLoad.promise, save: storage.save },
+    });
+
+    const loadPromise = controller.load();
+    runtime = commitEditorRuntime(runtime, { body: "Typed early", title: "Draft" });
+    expect(await controller.save()).toBe(false);
+    pendingLoad.resolve({ body: "Stored", title: "Stored" });
+    await loadPromise;
+
+    expect(storage.save).not.toHaveBeenCalled();
+    expect(runtime.document).toEqual({ body: "Stored", title: "Stored" });
+
+    runtime = commitEditorRuntime(runtime, { body: "Edited", title: "Stored" });
+    expect(await controller.save()).toBe(true);
   });
 });
