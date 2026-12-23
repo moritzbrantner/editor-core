@@ -78,7 +78,7 @@ Good `editor-core` responsibilities:
 - generic validation/preflight hooks
 - persistence/autosave lifecycle and revision tokens
 - generic entity identity/hierarchy helpers
-- generic tree projections
+- generic tree projections with iterative preorder traversal and indexed ancestor lookup
 - generic 2D pan/zoom, bounds, and scalar/point snapping
 - stable JSON, patches, serialization helpers, and adapter tests
 - optional React bindings around the same headless mechanics
