@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 4173;
+const port = Number(process.env.E2E_PORT ?? 4173);
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -14,8 +14,8 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: `bun run example:preview -- --port ${port}`,
-    reuseExistingServer: !process.env.CI,
+    command: `bun run example:preview -- --port ${port} --strictPort`,
+    reuseExistingServer: false,
     timeout: 120000,
     url: baseURL,
   },
