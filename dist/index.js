@@ -30,7 +30,7 @@ import {
   assertEditorOperationLogAdapter,
   checkEditorDocumentAdapter,
   checkEditorOperationLogAdapter
-} from "./chunk-DNGJZMYU.js";
+} from "./chunk-VRTPGRFK.js";
 import {
   collapseEditorTreeNode,
   createEditorTreeState,
@@ -55,7 +55,7 @@ import {
   createEditorInteractionSession,
   isEditorInteractionActive,
   updateEditorInteractionPreview
-} from "./chunk-K4KVOHS6.js";
+} from "./chunk-FAB5FNA6.js";
 import {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -69,7 +69,7 @@ import {
   replaceEditorOperationRuntimeCoreState,
   serializeEditorOperationLog,
   undoEditorOperationRuntime
-} from "./chunk-XLUZVQ7O.js";
+} from "./chunk-5NNIERTS.js";
 import {
   EditorJsonParseError,
   EditorMigrationError,
@@ -104,7 +104,7 @@ import {
   normalizeEditorAutosaveOptions,
   saveEditorRuntimeConflictPersistence,
   saveEditorRuntimePersistence
-} from "./chunk-AJ2R25AF.js";
+} from "./chunk-ZOQN3AQY.js";
 import {
   commitEditorRuntime,
   createEditorDocumentIoCommands,
@@ -120,13 +120,13 @@ import {
   setEditorRuntimeSelection,
   undoEditorRuntime,
   validateEditorRuntime
-} from "./chunk-FXCMGUQB.js";
+} from "./chunk-DNEBTPZ7.js";
 import {
   createEditorPluginRegistry,
   getEditorPluginDiagnostics,
   resolveEditorPluginCommands,
   resolveEditorPluginRuntimeOptions
-} from "./chunk-DTHSEAO6.js";
+} from "./chunk-LKSCLJJE.js";
 import {
   createEditorAspect,
   getEditorResolvedAspect,
@@ -153,7 +153,7 @@ import {
   getEditorCommandDiagnostics,
   getRunnableEditorCommands,
   resolveEditorCommands
-} from "./chunk-ZY4DYO6Z.js";
+} from "./chunk-Y6EJHYMF.js";
 import {
   countEditorTelemetryIssues,
   createEditorTelemetry,
@@ -201,14 +201,16 @@ import {
 } from "./chunk-JKPQFWDB.js";
 import {
   formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
   getEditorHotkeyConflicts,
   getEditorHotkeyFromKeyboardEvent,
+  getEditorShortcutPlatform,
   isEditorEditableTarget,
   isEditorHotkeyValid,
   matchesEditorHotkey,
   parseEditorHotkey,
   resolveEditorHotkeys
-} from "./chunk-UY47UHEH.js";
+} from "./chunk-YJISZYSS.js";
 export {
   EditorAdapterContractError,
   EditorJsonParseError,
@@ -287,6 +289,7 @@ export {
   filterEditorTelemetry,
   fitEditorBoundsInViewport,
   formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
   getEditorCommandDiagnostics,
   getEditorEntity,
   getEditorHotkeyConflicts,
@@ -296,6 +299,7 @@ export {
   getEditorSelectedEntityIds,
   getEditorSelectionPrimaryEntityId,
   getEditorSelectionTreeNodeId,
+  getEditorShortcutPlatform,
   getEditorTelemetryErrorName,
   getEditorTreeNodePath,
   getRunnableEditorCommands,

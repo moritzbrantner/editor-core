@@ -1,3 +1,130 @@
+// src/hotkeys/labels.ts
+var modifierAliases = {
+  alt: "alt",
+  cmd: "meta",
+  command: "meta",
+  control: "ctrl",
+  ctrl: "ctrl",
+  meta: "meta",
+  mod: "mod",
+  option: "alt",
+  shift: "shift"
+};
+var platformModifiers = {
+  apple: [
+    ["ctrl", "\u2303", "Control"],
+    ["alt", "\u2325", "Option"],
+    ["shift", "\u21E7", "Shift"],
+    ["meta", "\u2318", "Command"]
+  ],
+  windows: [
+    ["meta", "Win", "Windows"],
+    ["ctrl", "Ctrl", "Control"],
+    ["alt", "Alt", "Alt"],
+    ["shift", "Shift", "Shift"]
+  ],
+  linux: [
+    ["meta", "Super", "Super"],
+    ["ctrl", "Ctrl", "Control"],
+    ["alt", "Alt", "Alt"],
+    ["shift", "Shift", "Shift"]
+  ]
+};
+var arrowLeft = { label: "\u2190", spoken: "Left Arrow" };
+var arrowRight = { label: "\u2192", spoken: "Right Arrow" };
+var arrowUp = { label: "\u2191", spoken: "Up Arrow" };
+var arrowDown = { label: "\u2193", spoken: "Down Arrow" };
+var deleteKey = { apple: "\u2326", label: "Delete", spoken: "Delete" };
+var escapeKey = { label: "Esc", spoken: "Escape" };
+var spaceKey = { label: "Space", spoken: "Space" };
+var keyNames = {
+  arrowdown: arrowDown,
+  arrowleft: arrowLeft,
+  arrowright: arrowRight,
+  arrowup: arrowUp,
+  backspace: { apple: "\u232B", label: "Backspace", spoken: "Backspace" },
+  del: deleteKey,
+  delete: deleteKey,
+  down: arrowDown,
+  enter: { apple: "\u21A9", label: "Enter", spoken: "Enter" },
+  esc: escapeKey,
+  escape: escapeKey,
+  left: arrowLeft,
+  pagedown: { label: "Page Down", spoken: "Page Down" },
+  pageup: { label: "Page Up", spoken: "Page Up" },
+  right: arrowRight,
+  space: spaceKey,
+  spacebar: spaceKey,
+  tab: { apple: "\u21E5", label: "Tab", spoken: "Tab" },
+  up: arrowUp
+};
+var spokenCharacters = {
+  "'": "Apostrophe",
+  ",": "Comma",
+  "-": "Minus",
+  ".": "Period",
+  "/": "Slash",
+  ";": "Semicolon",
+  "=": "Equals",
+  "?": "Question Mark",
+  "[": "Left Bracket",
+  "\\": "Backslash",
+  "]": "Right Bracket",
+  "`": "Backtick"
+};
+function getEditorShortcutPlatform() {
+  if (typeof navigator === "undefined") {
+    return "linux";
+  }
+  const { userAgentData } = navigator;
+  const name = userAgentData?.platform || navigator.platform || navigator.userAgent || "";
+  if (/mac|iphone|ipad|ipod|darwin/iu.test(name)) {
+    return "apple";
+  }
+  return /win/iu.test(name) ? "windows" : "linux";
+}
+function formatEditorShortcutLabel(shortcut, options = {}) {
+  const platform = options.platform ?? getEditorShortcutPlatform();
+  const { keys, modifiers } = readShortcut(shortcut, platform);
+  const keyLabel = keys.map((key) => {
+    const name = keyNames[key.toLowerCase()];
+    return (platform === "apple" ? name?.apple : void 0) ?? name?.label ?? capitalize(key);
+  }).join("+");
+  const parts = [...modifiers.map(([, label]) => label), keyLabel].filter(Boolean);
+  return parts.join(platform === "apple" ? "" : "+");
+}
+function formatEditorShortcutSpokenLabel(shortcut, options = {}) {
+  const platform = options.platform ?? getEditorShortcutPlatform();
+  const { keys, modifiers } = readShortcut(shortcut, platform);
+  return [
+    ...modifiers.map(([, , spoken]) => spoken),
+    ...keys.map(
+      (key) => keyNames[key.toLowerCase()]?.spoken ?? spokenCharacters[key] ?? capitalize(key)
+    )
+  ].join(" ");
+}
+function readShortcut(shortcut, platform) {
+  const held = /* @__PURE__ */ new Set();
+  const keys = [];
+  for (const part of shortcut.split("+").map((token) => token.trim())) {
+    const modifier = modifierAliases[part.toLowerCase()];
+    if (modifier === "mod") {
+      held.add(platform === "apple" ? "meta" : "ctrl");
+    } else if (modifier) {
+      held.add(modifier);
+    } else if (part) {
+      keys.push(part);
+    }
+  }
+  return {
+    keys,
+    modifiers: platformModifiers[platform].filter(([modifier]) => held.has(modifier))
+  };
+}
+function capitalize(key) {
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+
 // src/hotkeys.ts
 function matchesEditorHotkey(event, hotkey) {
   const parsed = parseEditorHotkey(hotkey);
@@ -34,9 +161,6 @@ function getEditorHotkeyFromKeyboardEvent(event) {
   }
   parts.push(formatEditorShortcutPart(normalizeEditorKey(event.key)));
   return parts.join("+");
-}
-function formatEditorShortcutLabel(shortcut) {
-  return shortcut.split("+").map((part) => part.trim()).filter(Boolean).map(formatEditorShortcutPart).join("+");
 }
 function resolveEditorHotkeys(defaults, overrides = {}) {
   return Object.fromEntries(
@@ -186,10 +310,12 @@ function formatEditorShortcutPart(part) {
 }
 
 export {
+  getEditorShortcutPlatform,
+  formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
   matchesEditorHotkey,
   isEditorEditableTarget,
   getEditorHotkeyFromKeyboardEvent,
-  formatEditorShortcutLabel,
   resolveEditorHotkeys,
   getEditorHotkeyConflicts,
   isEditorHotkeyValid,

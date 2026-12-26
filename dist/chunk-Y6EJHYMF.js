@@ -11,7 +11,7 @@ import {
   isEditorEditableTarget,
   isEditorHotkeyValid,
   matchesEditorHotkey
-} from "./chunk-UY47UHEH.js";
+} from "./chunk-YJISZYSS.js";
 
 // src/commands/factory.ts
 function createEditorCommands(definitions, context, options = {}) {

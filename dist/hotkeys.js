@@ -1,17 +1,21 @@
 import {
   formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
   getEditorHotkeyConflicts,
   getEditorHotkeyFromKeyboardEvent,
+  getEditorShortcutPlatform,
   isEditorEditableTarget,
   isEditorHotkeyValid,
   matchesEditorHotkey,
   parseEditorHotkey,
   resolveEditorHotkeys
-} from "./chunk-UY47UHEH.js";
+} from "./chunk-YJISZYSS.js";
 export {
   formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
   getEditorHotkeyConflicts,
   getEditorHotkeyFromKeyboardEvent,
+  getEditorShortcutPlatform,
   isEditorEditableTarget,
   isEditorHotkeyValid,
   matchesEditorHotkey,

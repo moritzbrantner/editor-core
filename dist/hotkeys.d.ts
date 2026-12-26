@@ -1,3 +1,29 @@
+/** The keyboard a shortcut label is written for. `apple` covers macOS, iPadOS and iOS. */
+type EditorShortcutPlatform = "apple" | "windows" | "linux";
+type EditorShortcutLabelOptions = {
+    /**
+     * The keyboard to write for. Defaults to the reader's own, from `getEditorShortcutPlatform()`.
+     * Pass it when the label is rendered on a server, which cannot know the reader's keyboard.
+     */
+    platform?: EditorShortcutPlatform;
+};
+/**
+ * The keyboard of the reader's device. Phones without a known name, and environments without a
+ * `navigator`, count as `linux`, whose labels are plain words.
+ */
+declare function getEditorShortcutPlatform(): EditorShortcutPlatform;
+/**
+ * Writes a shortcut such as `Mod+Shift+D` the way the reader's platform does: `⇧⌘D` on Apple
+ * keyboards, `Ctrl+Shift+D` elsewhere. The result is for display only. Store and match the
+ * `Mod+…` form.
+ */
+declare function formatEditorShortcutLabel(shortcut: string, options?: EditorShortcutLabelOptions): string;
+/**
+ * The same shortcut in words for screen readers, which skip or misread symbols: `Shift Command D`
+ * on Apple keyboards, `Control Shift D` elsewhere.
+ */
+declare function formatEditorShortcutSpokenLabel(shortcut: string, options?: EditorShortcutLabelOptions): string;
+
 type EditorHotkeyEvent = Pick<KeyboardEvent, "altKey" | "ctrlKey" | "key" | "metaKey" | "shiftKey" | "target">;
 type EditorHotkeyMap<TId extends string> = Record<TId, readonly string[]>;
 /**
@@ -24,10 +50,9 @@ type EditorParsedHotkey = {
 declare function matchesEditorHotkey(event: EditorHotkeyEvent, hotkey: string): boolean;
 declare function isEditorEditableTarget(target: EventTarget | null): boolean;
 declare function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): string;
-declare function formatEditorShortcutLabel(shortcut: string): string;
 declare function resolveEditorHotkeys<TId extends string>(defaults: EditorHotkeyMap<TId>, overrides?: Partial<EditorHotkeyMap<TId>>): EditorHotkeyMap<TId>;
 declare function getEditorHotkeyConflicts<TId extends string>(id: TId, hotkey: string, hotkeys: EditorHotkeyMap<TId>, definitions?: readonly EditorCommandDefinition<TId>[]): TId[];
 declare function isEditorHotkeyValid(hotkey: string): boolean;
 declare function parseEditorHotkey(hotkey: string): EditorParsedHotkey | null;
 
-export { type EditorCommandDefinition, type EditorHotkeyEvent, type EditorHotkeyMap, type EditorParsedHotkey, formatEditorShortcutLabel, getEditorHotkeyConflicts, getEditorHotkeyFromKeyboardEvent, isEditorEditableTarget, isEditorHotkeyValid, matchesEditorHotkey, parseEditorHotkey, resolveEditorHotkeys };
+export { type EditorCommandDefinition, type EditorHotkeyEvent, type EditorHotkeyMap, type EditorParsedHotkey, type EditorShortcutLabelOptions, type EditorShortcutPlatform, formatEditorShortcutLabel, formatEditorShortcutSpokenLabel, getEditorHotkeyConflicts, getEditorHotkeyFromKeyboardEvent, getEditorShortcutPlatform, isEditorEditableTarget, isEditorHotkeyValid, matchesEditorHotkey, parseEditorHotkey, resolveEditorHotkeys };
