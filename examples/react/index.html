@@ -3,11 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="React example for @moenarch/editor-core" />
-    <title>Editor Core React Example</title>
+    <title>Editor Core: try the example editor</title>
+    <meta
+      name="description"
+      content="The part of an editor that runs commands, keeps the undo history, saves and handles keyboard shortcuts. Try it in a small document editor."
+    />
+    <meta name="theme-color" content="#f4f0e8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://moritzbrantner.github.io/editor-core/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://moritzbrantner.github.io/editor-core/" />
+    <meta property="og:title" content="Editor Core" />
+    <meta
+      property="og:description"
+      content="Commands, undo history, saving and keyboard shortcuts for editors. Try it in a small document editor."
+    />
+    <meta
+      property="og:image"
+      content="https://moritzbrantner.github.io/editor-core/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The example editor with a document, its commands and the undo history"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p id="loading" role="status" style="margin: 0; padding: 2rem">Loading the editor…</p>
+      <noscript>
+        <p style="padding: 0 2rem">The editor needs JavaScript. Turn it on and reload the page.</p>
+      </noscript>
+    </div>
+    <script>
+      // A script that cannot be loaded or run leaves the loading text in place, so replace it.
+      addEventListener(
+        "error",
+        () => {
+          const loading = document.getElementById("loading");
+          if (loading) {
+            loading.textContent =
+              "The editor could not be loaded. Check your connection, then reload the page.";
+          }
+        },
+        true,
+      );
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
