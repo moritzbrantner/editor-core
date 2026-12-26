@@ -11,6 +11,7 @@ import {
   toggleEditorTreeNode,
   windowEditorTreeItems,
   type EditorTreeAdapter,
+  type EditorTreeNode,
 } from "./tree.js";
 
 type Document = {
@@ -187,5 +188,60 @@ describe("editor tree", () => {
         (item) => item.node.id,
       ),
     ).toEqual(["document.fields", "document.fields.title"]);
+  });
+});
+
+describe("tree traversal contracts", () => {
+  const identity: EditorTreeAdapter<EditorTreeNode> = { getRoot: (root) => root };
+
+  test("indexes and reveals a deeply nested selection without recursive calls", () => {
+    const depth = 20_000;
+    let root: EditorTreeNode = { id: String(depth), label: "leaf" };
+    for (let i = depth - 1; i >= 0; i--) {
+      root = { id: String(i), label: "group", children: [root] };
+    }
+    const collapsed = projectEditorTree(root, identity);
+    expect(collapsed.items).toHaveLength(1);
+    expect(collapsed.nodesById.size).toBe(depth + 1);
+    const state = selectAndRevealEditorTreeNode(collapsed.state, collapsed, String(depth));
+    const revealed = projectEditorTree(root, identity, { state });
+    expect(revealed.items).toHaveLength(depth + 1);
+    expect(revealed.items.at(-1)).toMatchObject({ depth, selected: true });
+    expect(getEditorTreeNodePath(revealed, String(depth))).toEqual(
+      Array.from({ length: depth + 1 }, (_, index) => String(index)),
+    );
+  });
+
+  test("matches recursive preorder for every expansion subset including hidden groups", () => {
+    const root: EditorTreeNode = {
+      id: "root",
+      label: "root",
+      children: ["a", "b", "c"].map((id) => ({
+        id,
+        label: id,
+        children: [{ id: id + "-leaf", label: "leaf" }],
+      })),
+    };
+    const groups = ["root", "a", "b", "c"];
+    for (let mask = 0; mask < 16; mask++) {
+      const expandedIds = groups.filter((_, i) => (mask & (1 << i)) !== 0);
+      const visible = (node: EditorTreeNode): string[] => [
+        node.id,
+        ...(expandedIds.includes(node.id) ? (node.children ?? []).flatMap(visible) : []),
+      ];
+      const result = projectEditorTree(root, identity, {
+        state: createEditorTreeState({ expandedIds }),
+      });
+      expect(result.items.map((item) => item.node.id)).toEqual(visible(root));
+      expect([...result.nodesById.keys()]).toEqual([
+        "root",
+        "a",
+        "a-leaf",
+        "b",
+        "b-leaf",
+        "c",
+        "c-leaf",
+      ]);
+    }
   });
 });

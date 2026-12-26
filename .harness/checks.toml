@@ -395,7 +395,7 @@ sensitivity = [
 
 [[checks]]
 id = "release-package-full"
-command = ["bun", "run", "size:check"]
+command = ["bun", "run", "release:report"]
 scope = ["**"]
 tier = "full"
 blocking = true
@@ -412,8 +412,8 @@ timeout_seconds = 360
 expected_runtime_seconds = 90
 tools = ["bun", "node"]
 services = []
-generated_outputs = ["dist/**"]
+generated_outputs = ["dist/**", "test-results/release-report/**"]
 cost_class = "medium"
 success_exit_codes = [0]
-failure_semantics = "nonzero means the distributable package cannot be built or its packed inventory cannot be produced"
+failure_semantics = "nonzero means the build or release report failed its API, export, package inventory or size checks"
 independence_group = "release-package-assembly"

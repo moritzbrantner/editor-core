@@ -76,8 +76,50 @@ export function projectEditorTree<TDocument, TMetadata = unknown>(
   const parentIdsById = new Map<EditorTreeNodeId, EditorTreeNodeId | null>();
   const items: Array<EditorTreeItem<TMetadata>> = [];
 
-  collectEditorTreeNodes(root, null, nodesById, parentIdsById);
-  collectVisibleEditorTreeItems(root, null, 0, state, options.state === undefined, items);
+  const expandedIds = new Set(state.expandedIds);
+  const useDefaults = options.state === undefined;
+  // Keep one iterator per level. Even a very wide group needs only one
+  // cursor, and deeply nested documents do not consume the JS call stack.
+  type Level = {
+    siblings: Iterator<EditorTreeNode<TMetadata>>;
+    parentId: EditorTreeNodeId | null;
+    visible: boolean;
+  };
+  const levels: Level[] = [{ siblings: [root].values(), parentId: null, visible: true }];
+  while (levels.length > 0) {
+    const { siblings, parentId, visible } = levels[levels.length - 1];
+    const next = siblings.next();
+    if (next.done) {
+      levels.pop();
+      continue;
+    }
+    const node = next.value;
+    validateEditorTreeNodeId(node.id);
+    if (nodesById.has(node.id)) {
+      throw new Error(`Duplicate editor tree node id "${node.id}".`);
+    }
+    nodesById.set(node.id, node);
+    parentIdsById.set(node.id, parentId);
+
+    const children = node.children;
+    const expanded =
+      visible && (expandedIds.has(node.id) || (useDefaults && node.expandedByDefault === true));
+    if (visible) {
+      items.push({
+        node,
+        depth: levels.length - 1,
+        expanded,
+        hasChildren: (children?.length ?? 0) > 0,
+        parentId,
+        selected: node.selectable !== false && state.selectedId === node.id,
+      });
+    }
+
+    // Collapsed descendants still participate in indexing and duplicate checks.
+    if (children?.length) {
+      levels.push({ siblings: children.values(), parentId: node.id, visible: expanded });
+    }
+  }
 
   return {
     root,
@@ -139,10 +181,10 @@ export function getEditorTreeNodePath(
   const path: EditorTreeNodeId[] = [id];
   let parentId = projection.parentIdsById.get(id) ?? null;
   while (parentId) {
-    path.unshift(parentId);
+    path.push(parentId);
     parentId = projection.parentIdsById.get(parentId) ?? null;
   }
-  return path;
+  return path.reverse();
 }
 
 export function expandEditorTreeAncestors(
@@ -180,64 +222,6 @@ export function windowEditorTreeItems<TMetadata>(
     start,
     total: items.length,
   };
-}
-
-function collectEditorTreeNodes<TMetadata>(
-  node: EditorTreeNode<TMetadata>,
-  parentId: EditorTreeNodeId | null,
-  nodesById: Map<EditorTreeNodeId, EditorTreeNode<TMetadata>>,
-  parentIdsById: Map<EditorTreeNodeId, EditorTreeNodeId | null>,
-): void {
-  validateEditorTreeNodeId(node.id);
-  if (nodesById.has(node.id)) {
-    throw new Error(`Duplicate editor tree node id "${node.id}".`);
-  }
-
-  nodesById.set(node.id, node);
-  parentIdsById.set(node.id, parentId);
-
-  for (const child of node.children ?? []) {
-    collectEditorTreeNodes(child, node.id, nodesById, parentIdsById);
-  }
-}
-
-function collectVisibleEditorTreeItems<TMetadata>(
-  node: EditorTreeNode<TMetadata>,
-  parentId: EditorTreeNodeId | null,
-  depth: number,
-  state: EditorTreeState,
-  useDefaultExpansion: boolean,
-  items: Array<EditorTreeItem<TMetadata>>,
-): void {
-  const hasChildren = (node.children?.length ?? 0) > 0;
-  const expanded = isEditorTreeNodeExpanded(node, state, useDefaultExpansion);
-
-  items.push({
-    node,
-    depth,
-    expanded,
-    hasChildren,
-    parentId,
-    selected: node.selectable !== false && state.selectedId === node.id,
-  });
-
-  if (!hasChildren || !expanded) {
-    return;
-  }
-
-  for (const child of node.children ?? []) {
-    collectVisibleEditorTreeItems(child, node.id, depth + 1, state, useDefaultExpansion, items);
-  }
-}
-
-function isEditorTreeNodeExpanded<TMetadata>(
-  node: EditorTreeNode<TMetadata>,
-  state: EditorTreeState,
-  useDefaultExpansion: boolean,
-): boolean {
-  return (
-    state.expandedIds.includes(node.id) || (useDefaultExpansion && node.expandedByDefault === true)
-  );
 }
 
 function normalizeExpandedIds(ids: readonly EditorTreeNodeId[] | undefined): EditorTreeNodeId[] {
