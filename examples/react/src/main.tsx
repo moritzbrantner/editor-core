@@ -407,7 +407,9 @@ function App() {
                   disabled={command.disabled}
                   key={command.id}
                   onClick={() => void command.run?.(buttonCommandEvent)}
-                  title={command.hotkeys?.map(formatEditorShortcutLabel).join(", ")}
+                  title={command.hotkeys
+                    ?.map((hotkey) => formatEditorShortcutLabel(hotkey))
+                    .join(", ")}
                   type="button"
                 >
                   <span>{command.label}</span>
