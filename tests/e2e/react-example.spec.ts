@@ -1,34 +1,47 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test("edits the React example document and updates editor state", async ({ page }) => {
+const notice = (page: Page) => page.getByRole("tabpanel").getByRole("status");
+const command = (page: Page, name: RegExp) =>
+  page.getByRole("group", { name: "Commands" }).getByRole("button", { name });
+const historySteps = (page: Page) =>
+  page.getByRole("list", { name: "History steps" }).getByRole("button");
+
+test("edits, saves, downloads and imports the example document", async ({ page }) => {
   await page.goto("/");
 
   const title = page.getByLabel("Document title");
   const body = page.getByLabel("Document body");
 
-  await expect(page.getByRole("heading", { name: "React editor example" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Editor Core/u })).toBeVisible();
   await expect(title).toHaveValue("Untitled Draft");
+  await expect(page.getByTestId("save-state")).toContainText("No changes yet");
 
   await title.fill("Release Checklist");
   await body.fill("Draft the release notes and verify the editor integrations.");
 
-  await expect(page.getByText("Release Checklist")).toBeVisible();
-  await expect(page.getByText("9")).toBeVisible();
+  await expect(page.getByRole("button", { exact: true, name: "Release Checklist" })).toBeVisible();
+  await expect(page.getByText("9 words")).toBeVisible();
+  await expect(page.getByTestId("save-state")).toContainText("Unsaved changes");
 
-  await page.getByRole("button", { name: /Moss/u }).click();
-  await expect(page.getByRole("button", { name: /Moss/u })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { exact: true, name: "Moss" }).click();
+  await expect(page.getByRole("button", { exact: true, name: "Moss" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 
-  await page.getByRole("button", { name: /^Save/u }).click();
-  await expect(page.getByRole("status")).toContainText("Saved locally");
+  await command(page, /^Save/u).click();
+  await expect(notice(page)).toContainText("Saved in this browser");
+  await expect(page.getByTestId("save-state")).toContainText("Saved in this browser");
 
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: /Download JSON/u }).click();
+  await command(page, /Download JSON/u).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("Release Checklist.json");
-  await expect(page.getByRole("status")).toContainText("JSON downloaded");
+  await expect(notice(page)).toContainText("Downloaded Release Checklist.json");
 
-  await page.getByRole("button", { name: /Undo/u }).click();
-  await expect(page.getByRole("button", { name: /Moss/u })).toHaveAttribute(
+  await command(page, /Undo/u).click();
+  await expect(notice(page)).toContainText("Undone: changed colour to Moss");
+  await expect(page.getByRole("button", { exact: true, name: "Moss" })).toHaveAttribute(
     "aria-pressed",
     "false",
   );
@@ -38,7 +51,8 @@ test("edits the React example document and updates editor state", async ({ page 
     mimeType: "application/json",
     name: "broken.json",
   });
-  await expect(page.getByRole("status")).toContainText("JSON import failed");
+  await expect(notice(page)).toContainText("broken.json is not a valid JSON file");
+  await expect(title).toHaveValue("Release Checklist");
 
   await page.getByLabel("Import document JSON file").setInputFiles({
     buffer: Buffer.from(
@@ -56,22 +70,119 @@ test("edits the React example document and updates editor state", async ({ page 
     name: "document.json",
   });
   await expect(title).toHaveValue("Imported Draft");
-  await expect(page.getByRole("status")).toContainText("JSON imported");
+  await expect(notice(page)).toContainText("Opened document.json");
+
+  // The import was not saved, so the browser still holds the saved draft.
+  await page.reload();
+  await expect(title).toHaveValue("Release Checklist");
+  await expect(page.getByTestId("save-state")).toContainText("Saved in this browser");
 });
 
-test("uses generic reference editor primitives without domain semantics", async ({ page }) => {
+test("steps through named changes with the history list and shortcuts", async ({ page }) => {
+  await page.goto("/");
+  const title = page.getByLabel("Document title");
+
+  await title.click();
+  await title.press("End");
+  await title.pressSequentially(" Two");
+  await page.getByLabel("Document body").fill("Short text.");
+  await page.getByRole("button", { name: "Coral" }).click();
+
+  // Typing in one field without a pause is one step.
+  await expect(historySteps(page)).toHaveText([
+    "Start",
+    "Changed title",
+    "Changed text",
+    "Changed colour to Coralnow",
+  ]);
+
+  await historySteps(page).nth(1).click();
+  await expect(page.getByLabel("Document body")).toHaveValue(/^Type here/u);
+  await expect(title).toHaveValue("Untitled Draft Two");
+
+  await title.press("ControlOrMeta+z");
+  await expect(title).toHaveValue("Untitled Draft");
+  await title.press("ControlOrMeta+z");
+  await expect(notice(page)).toContainText("Nothing to undo");
+  await title.press("ControlOrMeta+Shift+z");
+  await expect(title).toHaveValue("Untitled Draft Two");
+  await title.press("ControlOrMeta+s");
+  await expect(notice(page)).toContainText("Saved in this browser");
+});
+
+test("asks before starting over", async ({ page }) => {
+  await page.goto("/");
+  const title = page.getByLabel("Document title");
+  await title.fill("Keep me");
+
+  await command(page, /Start over/u).click();
+  await page.getByRole("button", { name: "Keep my draft" }).click();
+  await expect(title).toHaveValue("Keep me");
+
+  await command(page, /Start over/u).click();
+  await page.getByRole("button", { name: "Replace my draft" }).click();
+  await expect(title).toHaveValue("Untitled Draft");
+});
+
+test("links the document outline to the document", async ({ page }) => {
+  await page.goto("/");
+  const parts = page.getByRole("list", { name: "Document parts" });
+
+  await parts.getByRole("button", { name: "Text" }).click();
+  await expect(page.getByLabel("Document body")).toBeFocused();
+  await page.getByLabel("Document title").focus();
+  await expect(parts.getByRole("button", { exact: true, name: "Title" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+});
+
+test("writes shortcuts for the visitor's platform", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "userAgentData", { value: { platform: "macOS" } });
+  });
+  await page.goto("/");
+  const save = command(page, /^Save/u);
+  await expect(save.locator("kbd")).toHaveText("⌘S");
+  await expect(save).toHaveAccessibleName("Save Command S");
+});
+
+test("fits a phone without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/");
 
-  await page.getByRole("tab", { name: "Reference editor" }).click();
-  await expect(page.getByRole("heading", { name: "Generic editor kernel" })).toBeVisible();
+  await expect(command(page, /Start over/u)).toBeHidden();
+  await page.getByRole("button", { name: "More" }).click();
+  await expect(command(page, /Start over/u)).toBeVisible();
+  await expect(page.getByRole("list", { name: "Document parts" })).toBeHidden();
 
-  await expect(page.getByText("itemA → itemB")).toBeVisible();
-  await page.getByRole("button", { name: "Reorder items" }).click();
-  await expect(page.getByText("itemB → itemA")).toBeVisible();
+  for (const tab of ["Document editor", "Item editor"]) {
+    await page.getByRole("tab", { name: tab }).click();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  }
+});
 
-  await page.getByRole("button", { name: "Move item A" }).click();
-  await expect(page.getByText("40", { exact: true })).toBeVisible();
+test("reuses undo and commands for a document of items", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Document title").fill("Unsaved title");
+  await page.getByRole("tab", { name: "Item editor" }).click();
 
-  await page.getByRole("button", { name: /Undo/u }).click();
-  await expect(page.getByText("0", { exact: true })).toBeVisible();
+  const track = page.getByRole("list", { name: "Track" }).getByRole("listitem");
+  await expect(track).toHaveText(["Item A", "Item B"]);
+  await page.getByRole("button", { name: "Swap items" }).click();
+  await expect(track).toHaveText(["Item B", "Item A"]);
+
+  await page.getByRole("button", { name: "Move Item A right" }).click();
+  await expect(notice(page)).toContainText("Item A is at 40");
+  await page.getByRole("button", { name: /^Undo/u }).click();
+  await expect(notice(page)).toContainText("Item A is at 0");
+
+  // Switching tabs keeps unsaved work, and shortcuts act only on the open tab.
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(track).toHaveText(["Item A", "Item B"]);
+  await page.getByRole("tab", { name: "Document editor" }).click();
+  await expect(page.getByLabel("Document title")).toHaveValue("Unsaved title");
 });
