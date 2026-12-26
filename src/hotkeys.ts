@@ -1,3 +1,5 @@
+export * from "./hotkeys/labels.js";
+
 export type EditorHotkeyEvent = Pick<
   KeyboardEvent,
   "altKey" | "ctrlKey" | "key" | "metaKey" | "shiftKey" | "target"
@@ -87,15 +89,6 @@ export function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): stri
   }
   parts.push(formatEditorShortcutPart(normalizeEditorKey(event.key)));
   return parts.join("+");
-}
-
-export function formatEditorShortcutLabel(shortcut: string): string {
-  return shortcut
-    .split("+")
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map(formatEditorShortcutPart)
-    .join("+");
 }
 
 export function resolveEditorHotkeys<TId extends string>(
@@ -246,6 +239,7 @@ function normalizeEditorKey(key: string): string {
   return known.has(title) ? title : normalized;
 }
 
+/** One token of the canonical `Mod+…` form, which is stored and compared but not shown. */
 function formatEditorShortcutPart(part: string): string {
   const normalized = part.toLowerCase();
   const labels: Record<string, string> = {

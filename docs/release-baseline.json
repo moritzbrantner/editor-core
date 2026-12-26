@@ -209,6 +209,8 @@
         "EditorRuntimeValidator": "ae0cc83d04b6a329",
         "EditorSelection": "e8a58cdf83761176",
         "editorSelectionFromTreeNode": "493bdeb0f4d303f1",
+        "EditorShortcutLabelOptions": "d300e63ff2315489",
+        "EditorShortcutPlatform": "1392f00b8204924d",
         "EditorSize": "63720c4bbbe7f0e1",
         "EditorSnapResult": "ff7f576ca3e706fe",
         "EditorSnapshotHistory": "3f46310ca6735e05",
@@ -255,7 +257,8 @@
         "filterEditorTelemetry": "75022993299ad5dd",
         "fitEditorBoundsInViewport": "cabf554da06d69a9",
         "FitEditorBoundsOptions": "eac836dc248e7b16",
-        "formatEditorShortcutLabel": "2a96c1c79f97c5d2",
+        "formatEditorShortcutLabel": "72bd075545b3f5ab",
+        "formatEditorShortcutSpokenLabel": "4629885baec78b70",
         "getEditorCommandDiagnostics": "1faa896c7bbd52b5",
         "getEditorEntity": "8c0c26738a0f313d",
         "getEditorHotkeyConflicts": "7aefb9e6dad29d1a",
@@ -265,6 +268,7 @@
         "getEditorSelectedEntityIds": "cc18d95f64d7001c",
         "getEditorSelectionPrimaryEntityId": "c420eeeed8a44f94",
         "getEditorSelectionTreeNodeId": "3a4e0e5e805f180b",
+        "getEditorShortcutPlatform": "d4e051585e15f506",
         "getEditorTelemetryErrorName": "576d4ed0e1d4a02e",
         "getEditorTreeNodePath": "5c27b6df13c03447",
         "getRunnableEditorCommands": "2ea22255a841c6ca",
@@ -372,8 +376,8 @@
         "writeEditorClipboardJson": "fe39d68af8303a55",
         "zoomEditorViewportAtPoint": "0b10581a7ca31326"
       },
-      "jsGzipBytes": 30256,
-      "dtsBytes": 95260
+      "jsGzipBytes": 32020,
+      "dtsBytes": 96703
     },
     "./aspects": {
       "kind": "core",
@@ -416,7 +420,7 @@
         "undoEditorSnapshotHistory": "e3501ce2ce899ade",
         "undoEditorTransactionHistory": "05d50fa0e6436dbd"
       },
-      "jsGzipBytes": 1838,
+      "jsGzipBytes": 1888,
       "dtsBytes": 8861
     },
     "./json": {
@@ -431,7 +435,7 @@
         "stableEditorJsonFingerprint": "2b5c72e36541c7b7",
         "stableEditorJsonStringify": "fcbae69c9fe4a2d7"
       },
-      "jsGzipBytes": 583,
+      "jsGzipBytes": 952,
       "dtsBytes": 783
     },
     "./serialization": {
@@ -463,7 +467,7 @@
         "SerializeEditorDocumentOptions": "46f6e81bd2515914",
         "throwEditorParseIssue": "f07ba8d48734424a"
       },
-      "jsGzipBytes": 2145,
+      "jsGzipBytes": 2517,
       "dtsBytes": 5960
     },
     "./testing": {
@@ -480,8 +484,8 @@
         "EditorDocumentAdapterCheckCase": "7c45d2704ea120f1",
         "EditorOperationLogAdapterCheckCase": "29d688a9bb1df7e3"
       },
-      "jsGzipBytes": 15538,
-      "dtsBytes": 36047
+      "jsGzipBytes": 17021,
+      "dtsBytes": 37378
     },
     "./conformance": {
       "kind": "optional",
@@ -508,7 +512,7 @@
         "EditorConformanceRoundtripCase": "1df0949bbd813360",
         "EditorConformanceSuite": "047befec7ce8f5d8"
       },
-      "jsGzipBytes": 2850,
+      "jsGzipBytes": 3219,
       "dtsBytes": 6232
     },
     "./hotkeys": {
@@ -518,17 +522,21 @@
         "EditorHotkeyEvent": "a7d12ffeaa9582bc",
         "EditorHotkeyMap": "921f2711f4011d57",
         "EditorParsedHotkey": "781c2a8265912986",
-        "formatEditorShortcutLabel": "2a96c1c79f97c5d2",
+        "EditorShortcutLabelOptions": "d300e63ff2315489",
+        "EditorShortcutPlatform": "1392f00b8204924d",
+        "formatEditorShortcutLabel": "72bd075545b3f5ab",
+        "formatEditorShortcutSpokenLabel": "4629885baec78b70",
         "getEditorHotkeyConflicts": "7aefb9e6dad29d1a",
         "getEditorHotkeyFromKeyboardEvent": "edb3ada83563ce85",
+        "getEditorShortcutPlatform": "d4e051585e15f506",
         "isEditorEditableTarget": "faa8d4c62cc8d0fc",
         "isEditorHotkeyValid": "a57d422b657f7f04",
         "matchesEditorHotkey": "3b5fbed763d85468",
         "parseEditorHotkey": "8bab236e69146dad",
         "resolveEditorHotkeys": "f616c593da503165"
       },
-      "jsGzipBytes": 1758,
-      "dtsBytes": 1876
+      "jsGzipBytes": 2832,
+      "dtsBytes": 3207
     },
     "./browser": {
       "kind": "browser",
@@ -586,8 +594,8 @@
         "getRunnableEditorCommands": "2ea22255a841c6ca",
         "resolveEditorCommands": "98a26edbd3c10783"
       },
-      "jsGzipBytes": 6855,
-      "dtsBytes": 23817
+      "jsGzipBytes": 7960,
+      "dtsBytes": 25148
     },
     "./constraints": {
       "kind": "core",
@@ -652,8 +660,8 @@
         "undoEditorRuntime": "9c28d2912bc27276",
         "validateEditorRuntime": "28ada8e459c8ebd1"
       },
-      "jsGzipBytes": 9464,
-      "dtsBytes": 33797
+      "jsGzipBytes": 10568,
+      "dtsBytes": 35128
     },
     "./indexes": {
       "kind": "core",
@@ -662,7 +670,7 @@
         "EditorEntityIndexes": "e9bdf9af806e9cca",
         "groupEditorValidationIssuesByEntityId": "2e0da1e63bdbcb0f"
       },
-      "jsGzipBytes": 861,
+      "jsGzipBytes": 916,
       "dtsBytes": 8730
     },
     "./interaction": {
@@ -677,8 +685,8 @@
         "isEditorInteractionActive": "e1b5f4271efb6af0",
         "updateEditorInteractionPreview": "303ec130befa1484"
       },
-      "jsGzipBytes": 14643,
-      "dtsBytes": 35450
+      "jsGzipBytes": 16125,
+      "dtsBytes": 36781
     },
     "./operations": {
       "kind": "core",
@@ -712,8 +720,8 @@
         "serializeEditorOperationLog": "c73d7bbc57487da6",
         "undoEditorOperationRuntime": "93d45bbd08d5be6c"
       },
-      "jsGzipBytes": 14344,
-      "dtsBytes": 38170
+      "jsGzipBytes": 15827,
+      "dtsBytes": 39501
     },
     "./persistence": {
       "kind": "core",
@@ -757,7 +765,7 @@
         "SaveEditorRuntimePersistenceOptions": "5706f80b7e547420",
         "SaveEditorRuntimePersistenceResult": "7a6248dc94811815"
       },
-      "jsGzipBytes": 13465,
+      "jsGzipBytes": 14621,
       "dtsBytes": 42299
     },
     "./telemetry": {
@@ -808,7 +816,7 @@
         "LocalStorageEditorSessionStoreOptions": "88e3d3b772ec5ec7",
         "toEditorSessionError": "27469d22d6781501"
       },
-      "jsGzipBytes": 16729,
+      "jsGzipBytes": 17952,
       "dtsBytes": 45009
     },
     "./patches": {
@@ -824,7 +832,7 @@
         "invertEditorPatch": "d7e4dfcf9dda34ac",
         "isEditorPatchEmpty": "6701c7fc9241ab46"
       },
-      "jsGzipBytes": 2110,
+      "jsGzipBytes": 2618,
       "dtsBytes": 1122
     },
     "./plugins": {
@@ -838,8 +846,8 @@
         "resolveEditorPluginCommands": "059d77f7948c05ae",
         "resolveEditorPluginRuntimeOptions": "ec1a77be4831146b"
       },
-      "jsGzipBytes": 7928,
-      "dtsBytes": 42752
+      "jsGzipBytes": 9030,
+      "dtsBytes": 44083
     },
     "./selection": {
       "kind": "core",
@@ -908,7 +916,7 @@
         "unionEditorBounds": "97b5fc15ba559084",
         "zoomEditorViewportAtPoint": "0b10581a7ca31326"
       },
-      "jsGzipBytes": 1201,
+      "jsGzipBytes": 1216,
       "dtsBytes": 4141
     },
     "./react": {
@@ -933,8 +941,8 @@
         "UsePersistentEditorRuntimeOptions": "5eb7b6ad6adcdfec",
         "UsePersistentEditorRuntimeResult": "c47ab7255f27a82d"
       },
-      "jsGzipBytes": 16428,
-      "dtsBytes": 54493
+      "jsGzipBytes": 17639,
+      "dtsBytes": 55824
     }
   },
   "packedFiles": {
@@ -996,6 +1004,6 @@
     "package.json": 1,
     "README.md": 1
   },
-  "packedBytes": 63670,
-  "unpackedBytes": 314361
+  "packedBytes": 66061,
+  "unpackedBytes": 323972
 }

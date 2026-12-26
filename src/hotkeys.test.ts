@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import {
-  formatEditorShortcutLabel,
   getEditorHotkeyConflicts,
   getEditorHotkeyFromKeyboardEvent,
   isEditorEditableTarget,
@@ -36,7 +35,9 @@ describe("hotkeys", () => {
 
   test("captures labels and detects conflicts", () => {
     expect(getEditorHotkeyFromKeyboardEvent(event({ key: "d", ctrlKey: true }))).toBe("Mod+D");
-    expect(formatEditorShortcutLabel("mod+shift+delete")).toBe("Mod+Shift+Delete");
+    expect(
+      getEditorHotkeyFromKeyboardEvent(event({ key: "Delete", metaKey: true, shiftKey: true })),
+    ).toBe("Mod+Shift+Delete");
     expect(
       getEditorHotkeyConflicts<"delete" | "duplicate" | "details">(
         "duplicate",
@@ -76,7 +77,6 @@ describe("hotkeys", () => {
       matchesEditorHotkey(event({ key: "k", ctrlKey: true, metaKey: true }), "Ctrl+Meta+K"),
     ).toBe(true);
     expect(matchesEditorHotkey(event({ key: "k", ctrlKey: true }), "Ctrl+Meta+K")).toBe(false);
-    expect(formatEditorShortcutLabel("A+B")).toBe("A+B");
     expect(matchesEditorHotkey(event({ key: "b" }), "A+B")).toBe(false);
     expect(parseEditorHotkey("A+B")).toBeNull();
     expect(isEditorHotkeyValid("Ctrl+K")).toBe(true);

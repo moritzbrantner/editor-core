@@ -113,7 +113,7 @@ A useful test for a proposed core API is: **would it still make sense for an edi
 | `/serialization`        | Versioned document envelopes and migrations                     |
 | `/patches`              | Immutable JSON diff/apply/invert helpers                        |
 | `/json`                 | Stable JSON helpers                                             |
-| `/hotkeys`              | Shortcut parsing/matching/conflict detection                    |
+| `/hotkeys`              | Shortcut matching, conflicts, labels per platform               |
 | `/interaction`          | Transient interaction-session helpers                           |
 | `/browser`              | Browser file/clipboard/storage helpers                          |
 | `/plugins`              | Composition of generic commands/validators/aspects              |
@@ -215,6 +215,22 @@ editor = undoEditorOperationRuntime(editor);
 ```
 
 The caller defines what an operation means. Graph connection validation, timeline trimming rules, workflow cardinality, and similar semantics remain outside core and plug into generic `preflight`/`validate` hooks.
+
+## Keyboard shortcuts
+
+Configure, store and match shortcuts in the `Mod+…` form, where `Mod` is Command or Control. Show them with the label functions, which use the reader's own platform:
+
+```ts
+import {
+  formatEditorShortcutLabel,
+  formatEditorShortcutSpokenLabel,
+} from "@moenarch/editor-core/hotkeys";
+
+formatEditorShortcutLabel("Mod+Shift+D"); // "⇧⌘D" on a Mac, "Ctrl+Shift+D" on Windows and Linux
+formatEditorShortcutSpokenLabel("Mod+Shift+D"); // "Shift Command D" or "Control Shift D"
+```
+
+Both accept `{ platform: "apple" | "windows" | "linux" }`. A server cannot know the reader's keyboard, so pass a platform when rendering there, or render the label after hydration.
 
 ## Persistence
 
