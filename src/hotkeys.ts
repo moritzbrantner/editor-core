@@ -1,3 +1,5 @@
+import { formatEditorKey, isEditorHeldKey, normalizeEditorKey } from "./hotkeys/keys.js";
+
 export * from "./hotkeys/labels.js";
 
 export type EditorHotkeyEvent = Pick<
@@ -76,7 +78,18 @@ export function isEditorEditableTarget(target: EventTarget | null): boolean {
   );
 }
 
-export function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): string {
+/**
+ * The shortcut to store for a key press, in the `Mod+…` form. `matchesEditorHotkey` accepts it for
+ * the same key press. Keys whose character the form cannot hold are stored under a name: `Plus`
+ * and `Space`.
+ *
+ * Returns `null` for a press that is not a shortcut: a modifier key on its own.
+ */
+export function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): string | null {
+  if (event.key === "" || isEditorHeldKey(event.key)) {
+    return null;
+  }
+
   const parts: string[] = [];
   if (event.metaKey || event.ctrlKey) {
     parts.push("Mod");
@@ -87,7 +100,7 @@ export function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): stri
   if (event.shiftKey) {
     parts.push("Shift");
   }
-  parts.push(formatEditorShortcutPart(normalizeEditorKey(event.key)));
+  parts.push(formatEditorKey(normalizeEditorKey(event.key)));
   return parts.join("+");
 }
 
@@ -149,7 +162,7 @@ function canonicalEditorHotkey(hotkey: string): string | null {
     parsed.alt ? "Alt" : undefined,
     parsed.shift ? "Shift" : undefined,
   ].filter(Boolean);
-  return [...modifiers, formatEditorShortcutPart(parsed.key)].join("+");
+  return [...modifiers, formatEditorKey(parsed.key)].join("+");
 }
 
 export function parseEditorHotkey(hotkey: string): EditorParsedHotkey | null {
@@ -195,77 +208,4 @@ export function parseEditorHotkey(hotkey: string): EditorParsedHotkey | null {
   }
 
   return parsed.key ? parsed : null;
-}
-
-function normalizeEditorKey(key: string): string {
-  if (key === " ") {
-    return "Space";
-  }
-
-  const normalized = key.length === 1 ? key.toLowerCase() : key;
-  const aliases: Record<string, string> = {
-    spacebar: "Space",
-    esc: "Escape",
-    del: "Delete",
-    left: "ArrowLeft",
-    right: "ArrowRight",
-    up: "ArrowUp",
-    down: "ArrowDown",
-  };
-  const alias = aliases[normalized.toLowerCase()];
-  if (alias) {
-    return alias;
-  }
-
-  if (normalized.length === 1) {
-    return normalized;
-  }
-
-  const known = new Set([
-    "Space",
-    "Delete",
-    "Backspace",
-    "ArrowLeft",
-    "ArrowRight",
-    "ArrowUp",
-    "ArrowDown",
-    "Home",
-    "End",
-    "Enter",
-    "Escape",
-    "Tab",
-  ]);
-  const title = normalized.charAt(0).toUpperCase() + normalized.slice(1);
-  return known.has(title) ? title : normalized;
-}
-
-/** One token of the canonical `Mod+…` form, which is stored and compared but not shown. */
-function formatEditorShortcutPart(part: string): string {
-  const normalized = part.toLowerCase();
-  const labels: Record<string, string> = {
-    mod: "Mod",
-    ctrl: "Ctrl",
-    control: "Ctrl",
-    cmd: "Meta",
-    command: "Meta",
-    meta: "Meta",
-    alt: "Alt",
-    option: "Alt",
-    shift: "Shift",
-    space: "Space",
-    delete: "Delete",
-    backspace: "Backspace",
-    arrowleft: "ArrowLeft",
-    arrowright: "ArrowRight",
-    arrowup: "ArrowUp",
-    arrowdown: "ArrowDown",
-    home: "Home",
-    end: "End",
-  };
-
-  if (labels[normalized]) {
-    return labels[normalized];
-  }
-
-  return part.length === 1 ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1);
 }
