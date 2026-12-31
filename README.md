@@ -230,7 +230,9 @@ formatEditorShortcutLabel("Mod+Shift+D"); // "⇧⌘D" on a Mac, "Ctrl+Shift+D" 
 formatEditorShortcutSpokenLabel("Mod+Shift+D"); // "Shift Command D" or "Control Shift D"
 ```
 
-Both accept `{ platform: "apple" | "windows" | "linux" }`. A server cannot know the reader's keyboard, so pass a platform when rendering there, or render the label after hydration.
+Record a shortcut from a key press with `getEditorHotkeyFromKeyboardEvent`. What it returns matches that same key press in `matchesEditorHotkey`; it returns `null` for a modifier key pressed on its own. The `+` key and the space bar are written `Plus` and `Space`, as in `Mod+Shift+Plus`, because `+` separates the parts.
+
+Both label functions accept `{ platform: "apple" | "windows" | "linux" }`. A server cannot know the reader's keyboard, so pass a platform when rendering there, or render the label after hydration.
 
 ## Persistence
 

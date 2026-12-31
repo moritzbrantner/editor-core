@@ -30,7 +30,7 @@ import {
   assertEditorOperationLogAdapter,
   checkEditorDocumentAdapter,
   checkEditorOperationLogAdapter
-} from "./chunk-VRTPGRFK.js";
+} from "./chunk-Y3NVG47L.js";
 import {
   collapseEditorTreeNode,
   createEditorTreeState,
@@ -55,7 +55,7 @@ import {
   createEditorInteractionSession,
   isEditorInteractionActive,
   updateEditorInteractionPreview
-} from "./chunk-FAB5FNA6.js";
+} from "./chunk-RFKQ3UIC.js";
 import {
   applyEditorInteractionOperation,
   applyEditorOperation,
@@ -69,7 +69,7 @@ import {
   replaceEditorOperationRuntimeCoreState,
   serializeEditorOperationLog,
   undoEditorOperationRuntime
-} from "./chunk-5NNIERTS.js";
+} from "./chunk-C6U52OW5.js";
 import {
   EditorJsonParseError,
   EditorMigrationError,
@@ -104,7 +104,7 @@ import {
   normalizeEditorAutosaveOptions,
   saveEditorRuntimeConflictPersistence,
   saveEditorRuntimePersistence
-} from "./chunk-ZOQN3AQY.js";
+} from "./chunk-SDGLVDDQ.js";
 import {
   commitEditorRuntime,
   createEditorDocumentIoCommands,
@@ -120,13 +120,13 @@ import {
   setEditorRuntimeSelection,
   undoEditorRuntime,
   validateEditorRuntime
-} from "./chunk-DNEBTPZ7.js";
+} from "./chunk-LB4MF2HR.js";
 import {
   createEditorPluginRegistry,
   getEditorPluginDiagnostics,
   resolveEditorPluginCommands,
   resolveEditorPluginRuntimeOptions
-} from "./chunk-LKSCLJJE.js";
+} from "./chunk-46ELCCSL.js";
 import {
   createEditorAspect,
   getEditorResolvedAspect,
@@ -153,7 +153,7 @@ import {
   getEditorCommandDiagnostics,
   getRunnableEditorCommands,
   resolveEditorCommands
-} from "./chunk-Y6EJHYMF.js";
+} from "./chunk-PTNEO4WT.js";
 import {
   countEditorTelemetryIssues,
   createEditorTelemetry,
@@ -210,7 +210,7 @@ import {
   matchesEditorHotkey,
   parseEditorHotkey,
   resolveEditorHotkeys
-} from "./chunk-YJISZYSS.js";
+} from "./chunk-2BZHKBPT.js";
 export {
   EditorAdapterContractError,
   EditorJsonParseError,

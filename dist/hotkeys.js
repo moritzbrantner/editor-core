@@ -9,7 +9,7 @@ import {
   matchesEditorHotkey,
   parseEditorHotkey,
   resolveEditorHotkeys
-} from "./chunk-YJISZYSS.js";
+} from "./chunk-2BZHKBPT.js";
 export {
   formatEditorShortcutLabel,
   formatEditorShortcutSpokenLabel,

@@ -1,6 +1,6 @@
 import {
   applyEditorInteractionOperation
-} from "./chunk-5NNIERTS.js";
+} from "./chunk-C6U52OW5.js";
 
 // src/interaction.ts
 function createEditorInteractionSession(document) {

@@ -3,7 +3,7 @@ import {
 } from "./chunk-AP3M3U3K.js";
 import {
   createEditorCommands
-} from "./chunk-Y6EJHYMF.js";
+} from "./chunk-PTNEO4WT.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";

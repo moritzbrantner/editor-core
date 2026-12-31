@@ -49,7 +49,14 @@ type EditorParsedHotkey = {
 };
 declare function matchesEditorHotkey(event: EditorHotkeyEvent, hotkey: string): boolean;
 declare function isEditorEditableTarget(target: EventTarget | null): boolean;
-declare function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): string;
+/**
+ * The shortcut to store for a key press, in the `Mod+…` form. `matchesEditorHotkey` accepts it for
+ * the same key press. Keys whose character the form cannot hold are stored under a name: `Plus`
+ * and `Space`.
+ *
+ * Returns `null` for a press that is not a shortcut: a modifier key on its own.
+ */
+declare function getEditorHotkeyFromKeyboardEvent(event: EditorHotkeyEvent): string | null;
 declare function resolveEditorHotkeys<TId extends string>(defaults: EditorHotkeyMap<TId>, overrides?: Partial<EditorHotkeyMap<TId>>): EditorHotkeyMap<TId>;
 declare function getEditorHotkeyConflicts<TId extends string>(id: TId, hotkey: string, hotkeys: EditorHotkeyMap<TId>, definitions?: readonly EditorCommandDefinition<TId>[]): TId[];
 declare function isEditorHotkeyValid(hotkey: string): boolean;

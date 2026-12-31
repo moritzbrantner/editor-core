@@ -5,10 +5,10 @@ import {
 import {
   commitEditorRuntime,
   createEditorRuntime
-} from "./chunk-DNEBTPZ7.js";
+} from "./chunk-LB4MF2HR.js";
 import {
   createEditorCommands
-} from "./chunk-Y6EJHYMF.js";
+} from "./chunk-PTNEO4WT.js";
 import {
   countEditorTelemetryIssues
 } from "./chunk-YM33N5R2.js";
