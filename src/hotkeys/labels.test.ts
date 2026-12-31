@@ -23,6 +23,11 @@ describe("shortcut labels", () => {
     ["Shift+left", "⇧←", "Shift+←"],
     ["Escape", "Esc", "Esc"],
     ["Mod+=", "⌘=", "Ctrl+="],
+    ["Mod+Shift+Plus", "⇧⌘+", "Ctrl+Shift++"],
+    ["Mod+ß", "⌘ß", "Ctrl+ß"],
+    ["Mod+d", "⌘D", "Ctrl+D"],
+    ["pagedown", "Page Down", "Page Down"],
+    ["Mod+f5", "⌘F5", "Ctrl+F5"],
     ["Alt+Home", "⌥Home", "Alt+Home"],
     ["F2", "F2", "F2"],
     ["", "", ""],
@@ -42,6 +47,9 @@ describe("shortcut labels", () => {
     ["Mod+Alt+S", "Option Command S", "Control Alt S"],
     ["Mod+ArrowUp", "Command Up Arrow", "Control Up Arrow"],
     ["Mod+-", "Command Minus", "Control Minus"],
+    ["Mod+Shift+Plus", "Shift Command Plus", "Control Shift Plus"],
+    ["Shift+?", "Shift Question Mark", "Shift Question Mark"],
+    ["esc", "Escape", "Escape"],
     ["Mod+Backspace", "Command Backspace", "Control Backspace"],
   ])("speaks %s as %s on Apple keyboards and %s on Windows", (shortcut, apple, windows) => {
     expect(formatEditorShortcutSpokenLabel(shortcut, { platform: "apple" })).toBe(apple);

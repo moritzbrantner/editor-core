@@ -1,3 +1,5 @@
+import { formatEditorKey, normalizeEditorKey } from "./keys.js";
+
 /** The keyboard a shortcut label is written for. `apple` covers macOS, iPadOS and iOS. */
 export type EditorShortcutPlatform = "apple" | "windows" | "linux";
 
@@ -57,35 +59,22 @@ const platformModifiers: Readonly<
   ],
 };
 
-const arrowLeft: EditorShortcutKeyName = { label: "←", spoken: "Left Arrow" };
-const arrowRight: EditorShortcutKeyName = { label: "→", spoken: "Right Arrow" };
-const arrowUp: EditorShortcutKeyName = { label: "↑", spoken: "Up Arrow" };
-const arrowDown: EditorShortcutKeyName = { label: "↓", spoken: "Down Arrow" };
-const deleteKey: EditorShortcutKeyName = { apple: "⌦", label: "Delete", spoken: "Delete" };
-const escapeKey: EditorShortcutKeyName = { label: "Esc", spoken: "Escape" };
-const spaceKey: EditorShortcutKeyName = { label: "Space", spoken: "Space" };
-
-const keyNames: Readonly<Record<string, EditorShortcutKeyName>> = {
-  arrowdown: arrowDown,
-  arrowleft: arrowLeft,
-  arrowright: arrowRight,
-  arrowup: arrowUp,
-  backspace: { apple: "⌫", label: "Backspace", spoken: "Backspace" },
-  del: deleteKey,
-  delete: deleteKey,
-  down: arrowDown,
-  enter: { apple: "↩", label: "Enter", spoken: "Enter" },
-  esc: escapeKey,
-  escape: escapeKey,
-  left: arrowLeft,
-  pagedown: { label: "Page Down", spoken: "Page Down" },
-  pageup: { label: "Page Up", spoken: "Page Up" },
-  right: arrowRight,
-  space: spaceKey,
-  spacebar: spaceKey,
-  tab: { apple: "⇥", label: "Tab", spoken: "Tab" },
-  up: arrowUp,
-};
+/** Names shown and spoken for keys, by the name `normalizeEditorKey` gives them. */
+const keyNames: ReadonlyMap<string, EditorShortcutKeyName> = new Map([
+  ["ArrowDown", { label: "↓", spoken: "Down Arrow" }],
+  ["ArrowLeft", { label: "←", spoken: "Left Arrow" }],
+  ["ArrowRight", { label: "→", spoken: "Right Arrow" }],
+  ["ArrowUp", { label: "↑", spoken: "Up Arrow" }],
+  ["Backspace", { apple: "⌫", label: "Backspace", spoken: "Backspace" }],
+  ["Delete", { apple: "⌦", label: "Delete", spoken: "Delete" }],
+  ["Enter", { apple: "↩", label: "Enter", spoken: "Enter" }],
+  ["Escape", { label: "Esc", spoken: "Escape" }],
+  ["PageDown", { label: "Page Down", spoken: "Page Down" }],
+  ["PageUp", { label: "Page Up", spoken: "Page Up" }],
+  ["Plus", { label: "+", spoken: "Plus" }],
+  ["Space", { label: "Space", spoken: "Space" }],
+  ["Tab", { apple: "⇥", label: "Tab", spoken: "Tab" }],
+]);
 
 /** Characters that screen readers skip or read unclearly. */
 const spokenCharacters: Readonly<Record<string, string>> = {
@@ -133,8 +122,10 @@ export function formatEditorShortcutLabel(
   const { keys, modifiers } = readShortcut(shortcut, platform);
   const keyLabel = keys
     .map((key) => {
-      const name = keyNames[key.toLowerCase()];
-      return (platform === "apple" ? name?.apple : undefined) ?? name?.label ?? capitalize(key);
+      const name = keyNames.get(key);
+      return (
+        (platform === "apple" ? name?.apple : undefined) ?? name?.label ?? formatEditorKey(key)
+      );
     })
     .join("+");
   const parts = [...modifiers.map(([, label]) => label), keyLabel].filter(Boolean);
@@ -154,7 +145,7 @@ export function formatEditorShortcutSpokenLabel(
   return [
     ...modifiers.map(([, , spoken]) => spoken),
     ...keys.map(
-      (key) => keyNames[key.toLowerCase()]?.spoken ?? spokenCharacters[key] ?? capitalize(key),
+      (key) => keyNames.get(key)?.spoken ?? spokenCharacters[key] ?? formatEditorKey(key),
     ),
   ].join(" ");
 }
@@ -170,7 +161,7 @@ function readShortcut(shortcut: string, platform: EditorShortcutPlatform) {
     } else if (modifier) {
       held.add(modifier);
     } else if (part) {
-      keys.push(part);
+      keys.push(normalizeEditorKey(part));
     }
   }
 
@@ -178,8 +169,4 @@ function readShortcut(shortcut: string, platform: EditorShortcutPlatform) {
     keys,
     modifiers: platformModifiers[platform].filter(([modifier]) => held.has(modifier)),
   };
-}
-
-function capitalize(key: string): string {
-  return key.charAt(0).toUpperCase() + key.slice(1);
 }
